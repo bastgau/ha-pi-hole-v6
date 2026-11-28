@@ -2,10 +2,15 @@
 
 from copy import deepcopy
 from datetime import UTC, datetime
+import logging
 from typing import Any
 from zoneinfo import ZoneInfo
 
 from homeassistant.core import HomeAssistant, State
+
+from .exceptions import ClientConnectorError
+
+_LOGGER = logging.getLogger(__name__)
 
 
 def find_entity_switch(current_hass: HomeAssistant, key: str, context_name: str) -> Any:
@@ -147,7 +152,7 @@ async def switch_update_timer(hass: HomeAssistant, name: str) -> None:
     """Update all switch entity states related to blocking timers on each timer tick.
 
     Iterates over all remaining dates, updates attributes and remaining seconds for each
-    switch entity, and re-enables blocking when the timer expires.
+    switch entity, and re-enables blocking when the timer expires. An unavailable switch is left alone and its countdown is kept: only a successful enable removes it, so an enable that fails is tried again.
 
     Args:
         hass (HomeAssistant): The Home Assistant instance.
@@ -169,11 +174,11 @@ async def switch_update_timer(hass: HomeAssistant, name: str) -> None:
     for remaining_key, remaining_date in remaining_dates_copy.items():
         switch_entity = find_entity_switch(hass, remaining_key, name)
 
-        if switch_entity is not None and hass.states.get(switch_entity.entity_id) is not None:
+        if switch_entity is not None and switch_entity.available:
             new_value = calculate_remaining_until_blocking_mode_until_value(switch_entity, remaining_key)
 
             if new_value < 0:
-                return
+                continue  # Removed from the cache since the copy was made.
 
             state = hass.states.get(switch_entity.entity_id)
 
@@ -191,17 +196,16 @@ async def switch_update_timer(hass: HomeAssistant, name: str) -> None:
             else:
                 existing_attributes.pop("until_date", None)
 
-                if (
-                    remaining_key != f"{name}_sensor/global"
-                    and f"{name}/{switch_entity.group_name}" in switch_entity.api.cache_remaining_dates
-                ):
-                    del switch_entity.api.cache_remaining_dates[f"{name}/{switch_entity.group_name}"]
-
             new_attributes = existing_attributes | until_date_attribute | remaining_seconds_attribute
             hass.states.async_set(switch_entity.entity_id, switch_entity.state, new_attributes)
 
             if new_value == 0:
-                await switch_entity.async_turn_service(action="enable", with_update=True)
+                try:
+                    await switch_entity.async_turn_service(action="enable", with_update=True)
+                except ClientConnectorError:
+                    _LOGGER.debug("Unable to enable '%s', trying again at the next tick", switch_entity.entity_id)
+                    continue
+
                 need_refresh = True
 
     if need_refresh is True and switch_entity is not None:

@@ -381,8 +381,8 @@ class PiHoleV6Group(PiHoleV6Entity, SwitchEntity):  # pyright: ignore[reportInco
 
         try:
             if action == "enable":
-                self.api.cache_groups[self.group_name]["enabled"] = True
                 await self.api.call_group_enable(self.group_name)
+                self.api.cache_groups[self.group_name]["enabled"] = True
                 if f"{self._name}/{self.group_name}" in self.api.cache_remaining_dates:
                     del self.api.cache_remaining_dates[f"{self._name}/{self.group_name}"]
 
@@ -435,9 +435,6 @@ class PiHoleV6Group(PiHoleV6Entity, SwitchEntity):  # pyright: ignore[reportInco
         """
 
         if action == "enable":
-            if f"{self._name}/{self.group_name}" in self.api.cache_remaining_dates:
-                del self.api.cache_remaining_dates[f"{self._name}/{self.group_name}"]
-
             await self.async_turn_group(action="enable")
 
         if action == "disable":
