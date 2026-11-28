@@ -72,12 +72,6 @@ def no_setup() -> Iterator[None]:
         yield
 
 
-@pytest.fixture(name="expected_lingering_timers")
-def expected_lingering_timers_fixture() -> bool:
-    """Accept the one second timer the sensor platform starts and never cancels when the entry unloads."""
-    return True
-
-
 def _entry(hass: HomeAssistant, **overrides: Any) -> MockConfigEntry:
     """Add to Home Assistant an entry with a pinned certificate, a password and non-default options."""
     data: dict[str, Any] = {

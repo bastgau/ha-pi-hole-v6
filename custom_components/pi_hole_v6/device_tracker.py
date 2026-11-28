@@ -380,7 +380,7 @@ async def async_setup_entry(
     @callback
     def _schedule_add_remove_trackers() -> None:
         """Schedule adding and removing trackers when coordinator updates."""
-        hass.async_create_task(_async_add_remove_trackers())
+        entry.async_create_task(hass, _async_add_remove_trackers())
 
     entry.async_on_unload(hole_data.coordinator.async_add_listener(_schedule_add_remove_trackers))
 

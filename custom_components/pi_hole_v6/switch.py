@@ -9,6 +9,7 @@ from typing import TYPE_CHECKING, Any
 import probatio
 
 from homeassistant.components.switch import SwitchEntity, SwitchEntityDescription
+from homeassistant.core import callback
 from homeassistant.helpers import config_validation as cv, entity_platform
 from homeassistant.helpers.event import async_track_time_interval
 
@@ -89,8 +90,15 @@ async def async_setup_entry(
         )
 
     async_add_entities(switches, update_before_add=True)
-    hass.data[f"pi_hole_entities_switch_{name}"] = []
-    hass.data[f"pi_hole_entities_switch_{name}"].extend(switches)
+    entities_key = f"pi_hole_entities_switch_{name}"
+    hass.data[entities_key] = list(switches)
+
+    @callback
+    def _forget_entities() -> None:
+        """Drop the entity list so that it no longer holds the entities and the API client."""
+        hass.data.pop(entities_key, None)
+
+    entry.async_on_unload(_forget_entities)
 
     async def update_timer(_: Any) -> None:
         """Trigger switch state update on a time interval basis.
@@ -101,7 +109,7 @@ async def async_setup_entry(
         """
         await switch_update_timer(hass, name)
 
-    async_track_time_interval(hass, update_timer, timedelta(seconds=1))
+    entry.async_on_unload(async_track_time_interval(hass, update_timer, timedelta(seconds=1)))
 
     # register service
     platform = entity_platform.async_get_current_platform()

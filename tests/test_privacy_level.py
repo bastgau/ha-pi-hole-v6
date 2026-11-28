@@ -155,12 +155,6 @@ async def test_the_stats_fetch_reads_the_privacy_level() -> None:
 # --------------------------------------------------------------------------------------------------
 
 
-@pytest.fixture(name="expected_lingering_timers")
-def expected_lingering_timers_fixture() -> bool:
-    """Accept the one second timer the sensor platform starts and never cancels when the entry unloads."""
-    return True
-
-
 @contextmanager
 def _fetches(holder: dict[str, int | None]) -> Iterator[None]:
     """Replace every fetch so that nothing reaches the network, the stats one filling the level cache."""

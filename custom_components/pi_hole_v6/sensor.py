@@ -14,6 +14,7 @@ from homeassistant.components.sensor import (
     SensorStateClass,
 )
 from homeassistant.const import CONF_NAME, MATCH_ALL, PERCENTAGE, EntityCategory, UnitOfTemperature, UnitOfTime
+from homeassistant.core import callback
 from homeassistant.helpers.event import async_track_time_interval
 
 from .common import sensor_update_timer
@@ -264,8 +265,15 @@ async def async_setup_entry(
     ]
     async_add_entities(sensors, update_before_add=True)
 
-    hass.data[f"pi_hole_entities_sensor_{name}"] = []
-    hass.data[f"pi_hole_entities_sensor_{name}"].extend(sensors)
+    entities_key = f"pi_hole_entities_sensor_{name}"
+    hass.data[entities_key] = list(sensors)
+
+    @callback
+    def _forget_entities() -> None:
+        """Drop the entity list so that it no longer holds the entities and the API client."""
+        hass.data.pop(entities_key, None)
+
+    entry.async_on_unload(_forget_entities)
 
     async def update_timer(_: Any) -> None:
         """Trigger sensor state update on a time interval basis.
@@ -276,7 +284,7 @@ async def async_setup_entry(
         """
         await sensor_update_timer(hass, name)
 
-    async_track_time_interval(hass, update_timer, timedelta(seconds=1))
+    entry.async_on_unload(async_track_time_interval(hass, update_timer, timedelta(seconds=1)))
 
 
 class PiHoleV6Sensor(PiHoleV6Entity, SensorEntity):  # pyright: ignore[reportIncompatibleVariableOverride]

@@ -180,12 +180,6 @@ def test_report_is_empty_before_any_fetch() -> None:
 # --------------------------------------------------------------------------------------------------
 
 
-@pytest.fixture(name="expected_lingering_timers")
-def expected_lingering_timers_fixture() -> bool:
-    """Accept the one second timer the sensor platform starts and never cancels when the entry unloads."""
-    return True
-
-
 def _fill(api: Api, padd: dict[str, Any]) -> None:
     """Put a padd response in the cache of the client, as the data fetch would."""
     api.cache_padd = padd
