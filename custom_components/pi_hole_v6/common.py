@@ -103,7 +103,7 @@ async def sensor_update_timer(hass: HomeAssistant, name: str) -> None:
     """Update the remaining blocking mode sensor state on each timer tick.
 
     Computes the remaining seconds and updates the entity state and attributes accordingly.
-    Triggers a full refresh when the timer reaches zero.
+    Triggers a full refresh when the timer reaches zero. Nothing is written while the entity is unavailable or when no countdown is running: the coordinator then owns the state.
 
     Args:
         hass (HomeAssistant): The Home Assistant instance.
@@ -113,12 +113,12 @@ async def sensor_update_timer(hass: HomeAssistant, name: str) -> None:
 
     entity = find_entity_sensor(hass, "remaining_until_blocking_mode", name)
 
-    if entity is not None and hass.states.get(entity.entity_id) is not None:
+    if entity is not None and entity.available:
         new_value = calculate_remaining_until_blocking_mode_until_value(entity, f"{name}_sensor/global")
 
         entity_state: State | None = hass.states.get(entity.entity_id)
 
-        if entity_state is None or (entity_state.state == str(0) and new_value < 0):
+        if entity_state is None or new_value < 0:
             return
 
         existing_attributes = dict(entity_state.attributes)
