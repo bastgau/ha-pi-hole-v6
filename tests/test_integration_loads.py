@@ -9,7 +9,7 @@ from homeassistant.loader import async_get_integration
 DOMAIN = "pi_hole_v6"
 
 
-async def test_integration_loads(hass: HomeAssistant, enable_custom_integrations: None) -> None:
+async def test_integration_loads(hass: HomeAssistant) -> None:
     """Home Assistant finds the integration through its manifest and imports its package."""
     integration = await async_get_integration(hass, DOMAIN)
     component = await integration.async_get_component()
