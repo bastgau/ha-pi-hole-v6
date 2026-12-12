@@ -1,12 +1,44 @@
 ---
 name: "Release"
 
+# Two ways to release, both ending with <domain>.zip attached to the release:
+# - the button: Actions > Release > Run workflow, on main (a pre-release: on any branch).
+#   `bump` raises the latest stable vX.Y.Z tag (none yet: from v0.0.0), creates the tag on
+#   the commit of the branch it runs on and
+#   publishes the release with notes generated from the pull requests. `title` names it
+#   (default: Release vX.Y.Z). `prerelease` tags vX.Y.Z-betaN instead, marks the release
+#   as a pre-release (HACS offers it as a beta) and leaves the next stable version as it is;
+# - a release published by hand in the GitHub UI, as before.
+# The button cannot hand over to a second workflow: a release created with
+# GITHUB_TOKEN starts no other workflow run, so this one zips in both cases.
 on:
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: "Part of the version to raise"
+        type: "choice"
+        options:
+          - "minor"
+          - "patch"
+          - "major"
+        default: "minor"
+      title:
+        description: "Title of the release (empty = Release vX.Y.Z)"
+        type: "string"
+        required: false
+      prerelease:
+        description: "Pre-release (tag vX.Y.Z-betaN, offered by HACS as a beta)"
+        type: "boolean"
+        default: false
   release:
     types:
       - "published"
 
 permissions: {}
+
+# Two releases at once would compute the same version.
+concurrency:
+  group: "release"
 
 jobs:
   release:
@@ -15,8 +47,23 @@ jobs:
     permissions:
       contents: write
     steps:
+      - name: "Stable releases only from main"
+        if: github.event_name == 'workflow_dispatch'
+        shell: "bash"
+        env:
+          PRERELEASE: "${{ inputs.prerelease }}"
+        run: |
+          # A pre-release can be made from any branch (develop, a feature branch) to try it out.
+          if [ "$PRERELEASE" != true ] && [ "$GITHUB_REF" != refs/heads/main ]; then
+            echo "::error::a stable release is made from main (got $GITHUB_REF); check prerelease to release another branch"
+            exit 1
+          fi
+
       - name: "Checkout the repository"
         uses: "actions/checkout@v7"
+        with:
+          # The button reads the existing tags to compute the next version.
+          fetch-depth: 0
 
       - name: "Load the project variables"
         shell: "bash"
@@ -24,11 +71,47 @@ jobs:
         # integration domain and the client package; scripts/ read it too.
         run: grep -E '^[A-Z_]+=' .devcontainer/.common-env >> "$GITHUB_ENV"
 
+      - name: "Compute the next version"
+        if: github.event_name == 'workflow_dispatch'
+        shell: "bash"
+        env:
+          BUMP: "${{ inputs.bump }}"
+          PRERELEASE: "${{ inputs.prerelease }}"
+          TITLE: "${{ inputs.title }}"
+        run: |
+          latest="$(git tag --list 'v*' --sort=-v:refname | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | head -1 || true)"
+          IFS=. read -r major minor patch <<< "${latest:-v0.0.0}"
+          major="${major#v}"
+          case "$BUMP" in
+            major) major=$((major + 1)); minor=0; patch=0 ;;
+            minor) minor=$((minor + 1)); patch=0 ;;
+            patch) patch=$((patch + 1)) ;;
+          esac
+          tag="v$major.$minor.$patch"
+          if [ "$PRERELEASE" = true ]; then
+            betas="$(git tag --list "$tag-beta*" | grep -cE "^$tag-beta[0-9]+$" || true)"
+            tag="$tag-beta$((betas + 1))"
+          fi
+          if git ls-remote --exit-code --tags origin "refs/tags/$tag" > /dev/null; then
+            echo "::error::$tag is already released"
+            exit 1
+          fi
+          echo "Previous release: ${latest:-none}, new: $tag"
+          echo "TAG=$tag" >> "$GITHUB_ENV"
+          echo "TITLE=${TITLE:-Release $tag}" >> "$GITHUB_ENV"
+
+      - name: "Read the version of the published release"
+        if: github.event_name == 'release'
+        shell: "bash"
+        env:
+          TAG: "${{ github.event.release.tag_name }}"
+        run: echo "TAG=$TAG" >> "$GITHUB_ENV"
+
       # Integration domain = custom_components/<domain> folder and released zip name.
       - name: "Adjust version number"
         shell: "bash"
         run: |
-          yq -i -o json '.version="${{ github.event.release.tag_name }}"' \
+          yq -i -o json '.version="${{ env.TAG }}"' \
             "${{ github.workspace }}/custom_components/${{ env.INTEGRATION_DOMAIN }}/manifest.json"
 
       - name: "ZIP the integration directory"
@@ -39,7 +122,19 @@ jobs:
           # development material: they have no business in users' custom_components.
           zip ${{ env.INTEGRATION_DOMAIN }}.zip -r ./ -x "*.md" -x "*.bru" -x "bruno/*" -x "*/bruno/*"
 
+      - name: "Create the release with the ZIP file"
+        if: github.event_name == 'workflow_dispatch'
+        uses: softprops/action-gh-release@v3.0.5
+        with:
+          tag_name: "${{ env.TAG }}"
+          target_commitish: "${{ github.sha }}"
+          name: "${{ env.TITLE }}"
+          prerelease: ${{ inputs.prerelease }}
+          generate_release_notes: true
+          files: ${{ github.workspace }}/custom_components/${{ env.INTEGRATION_DOMAIN }}/${{ env.INTEGRATION_DOMAIN }}.zip
+
       - name: "Upload the ZIP file to the release"
+        if: github.event_name == 'release'
         uses: softprops/action-gh-release@v3.0.5
         with:
           files: ${{ github.workspace }}/custom_components/${{ env.INTEGRATION_DOMAIN }}/${{ env.INTEGRATION_DOMAIN }}.zip
