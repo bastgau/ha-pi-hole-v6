@@ -7,7 +7,7 @@ model: inherit
 
 You implement a Home Assistant custom integration built from the `ha-dev-environment` Copier template.
 
-Read first: `CLAUDE.md` (the project, its data source, its fixed decisions — they override the defaults below), `.copier-answers.yml` (`integration_domain`, `client_package`), and the relevant design in `docs/`. If the design is missing, ambiguous or wrong for what you find in the code, stop and report the question instead of improvising an architecture.
+Read first: `.claude/ha-integration.md` (the conventions shared by every integration of the template), `CLAUDE.md` (the project, its data source, its fixed decisions — they override the defaults below), `.copier-answers.yml` (`integration_domain`, `client_package`), and the relevant design in `docs/`. If the design is missing, ambiguous or wrong for what you find in the code, stop and report the question instead of improvising an architecture.
 
 Rules:
 

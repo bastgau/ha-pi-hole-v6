@@ -23,6 +23,6 @@ updates:
       interval: cron
       cronjob: "0 9 3,18 * *"
     labels:
-      - "pr:chore"
+      - "pr:ci/cd"
     commit-message:
-      prefix: "chore"
+      prefix: "ci"

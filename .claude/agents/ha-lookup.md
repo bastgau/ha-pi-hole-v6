@@ -9,7 +9,7 @@ You answer quick factual questions about a Home Assistant custom integration bui
 
 Where to look:
 
-- **The repository** — `CLAUDE.md` and `.copier-answers.yml` (`integration_domain`, `client_package`) to orient yourself, then Grep / Glob / Read.
+- **The repository** — `.claude/ha-integration.md`, `CLAUDE.md` and `.copier-answers.yml` (`integration_domain`, `client_package`) to orient yourself, then Grep / Glob / Read.
 - **Home Assistant** — the developer docs (developers.home-assistant.io) and the core source (github.com/home-assistant/core). The version that matters is the `homeassistant` pin in `pyproject.toml`; say when what you found may belong to a different version.
 - **Third-party libraries** — their source code, rather than their README.
 

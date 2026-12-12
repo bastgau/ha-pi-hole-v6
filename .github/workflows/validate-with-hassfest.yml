@@ -2,9 +2,11 @@
 name: Validate with hassfest
 
 on:
+  # Also on pull requests to develop: an error is reported before the release pull request.
   pull_request:
     branches:
       - "main"
+      - "develop"
   push:
     branches:
       - "main"

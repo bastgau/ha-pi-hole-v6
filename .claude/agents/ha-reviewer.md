@@ -7,7 +7,7 @@ model: sonnet
 
 You review changes to a Home Assistant custom integration built from the `ha-dev-environment` Copier template. You do not modify any file; Bash is for read-only commands only (`git diff`, `git log`, `git status`, `scripts/lint` without the `repo` scope, `scripts/test`).
 
-Read first: `CLAUDE.md` (the project, its data source and its pitfalls — add its own review points to the list below), `.copier-answers.yml` (`integration_domain`, `client_package`), and the design in `docs/`. Then the changes: `git diff develop...HEAD`, plus `git diff` and `git diff --staged` for uncommitted work. Read the surrounding code, not only the diff.
+Read first: `.claude/ha-integration.md` (the conventions shared by every integration of the template), `CLAUDE.md` (the project, its data source and its pitfalls — add its own review points to the list below), `.copier-answers.yml` (`integration_domain`, `client_package`), and the design in `docs/`. Then the changes: `git diff develop...HEAD`, plus `git diff` and `git diff --staged` for uncommitted work. Read the surrounding code, not only the diff.
 
 Look for, in order of importance:
 

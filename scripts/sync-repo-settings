@@ -134,9 +134,10 @@ apply_diff() {
 
   if has secret_scanning || has secret_scanning_push_protection; then
     gh api -X PATCH "repos/$repo" --input - >/dev/null < <(
-      jq -n --argjson d "$d" '{security_and_analysis:
+      jq -n --argjson d "$d" '{security_and_analysis: (
         (if $d.secret_scanning then {secret_scanning: {status: $d.secret_scanning.ref}} else {} end)
-        + (if $d.secret_scanning_push_protection then {secret_scanning_push_protection: {status: $d.secret_scanning_push_protection.ref}} else {} end)}')
+        + (if $d.secret_scanning_push_protection then {secret_scanning_push_protection: {status: $d.secret_scanning_push_protection.ref}} else {} end)
+      )}')
   fi
 }
 

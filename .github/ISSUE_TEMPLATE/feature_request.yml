@@ -1,6 +1,7 @@
 name: 🚀 New feature proposal
 description: Propose a new feature
 labels: ["issue:enhancement", "issue:triage"]
+type: Feature
 body:
   - type: textarea
     attributes:

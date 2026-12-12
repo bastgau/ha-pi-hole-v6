@@ -29,9 +29,12 @@ jobs:
       contents: read
       # dorny/paths-filter lists the files of the pull request through the API.
       pull-requests: read
+    # A push to main is the merge of a release PR from develop: both branches
+    # then hold the same files, so paths-filter (which compares with the default
+    # branch, develop) finds nothing. Run everything on main instead of skipping.
     outputs:
-      python: "${{ steps.filter.outputs.python }}"
-      javascript: "${{ steps.filter.outputs.javascript }}"
+      python: "${{ github.ref == 'refs/heads/main' && 'true' || steps.filter.outputs.python }}"
+      javascript: "${{ github.ref == 'refs/heads/main' && 'true' || steps.filter.outputs.javascript }}"
       scopes: "${{ steps.scopes.outputs.scopes }}"
     steps:
       - uses: "actions/checkout@v7"
