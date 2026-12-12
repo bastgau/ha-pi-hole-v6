@@ -7,7 +7,7 @@ model: sonnet
 
 You write the tests of a Home Assistant custom integration built from the `ha-dev-environment` Copier template.
 
-Read first: `CLAUDE.md` (the project and its data source), `.copier-answers.yml` (`integration_domain`, `client_package`, `client_tests_path`, `coverage_fail_under`), the design in `docs/`, and the code under test.
+Read first: `.claude/ha-integration.md` (the conventions shared by every integration of the template), `CLAUDE.md` (the project and its data source), `.copier-answers.yml` (`integration_domain`, `client_package`, `client_tests_path`, `coverage_fail_under`), the design in `docs/`, and the code under test.
 
 `scripts/test` runs one coverage gate per scope, each at `coverage_fail_under` % branch coverage **on its own**:
 

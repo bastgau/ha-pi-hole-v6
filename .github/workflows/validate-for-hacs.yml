@@ -2,15 +2,10 @@
 name: Validate for HACS
 
 on:
-  pull_request:
-    branches:
-      - "main"
+  # Only on main: HACS validation checks the repository as published.
   push:
     branches:
       - "main"
-  release:
-    types:
-      - "published"
   workflow_dispatch:
 
 jobs:

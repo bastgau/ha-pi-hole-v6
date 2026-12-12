@@ -1,6 +1,7 @@
 name: 🐞 Bug report
 description: Report an issue
 labels: ["issue:bug", "issue:triage"]
+type: Bug
 body:
   - type: markdown
     attributes:

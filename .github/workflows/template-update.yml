@@ -54,7 +54,9 @@ jobs:
         run: |
           source_url="$(sed -n 's/^_src_path: //p' .copier-answers.yml)"
           source_url="$(echo "$source_url" | sed -E 's#^gh:#https://github.com/#')"
-          tag="$(git ls-remote --tags --refs --sort='-v:refname' "$source_url" 'v*' | head -n 1 | sed 's#.*refs/tags/##')"
+          # Stable tags only: a pre-release of the template (vX.Y.Z-betaN) is not applied to the repositories.
+          tag="$(git ls-remote --tags --refs --sort='-v:refname' "$source_url" 'v*' \
+            | grep -E 'refs/tags/v[0-9]+\.[0-9]+\.[0-9]+$' | head -n 1 | sed 's#.*refs/tags/##' || true)"
           [ -n "$tag" ] || { echo "::error::No release tag found in $source_url"; exit 1; }
           branch="template-update/$tag"
           echo "tag=$tag" >> "$GITHUB_OUTPUT"

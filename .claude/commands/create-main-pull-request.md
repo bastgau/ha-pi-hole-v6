@@ -9,6 +9,7 @@ Prepare and create a pull request from `develop` to `main`.
 3. Run `git diff main...develop --stat` to list changed files
 4. Pick the most appropriate label from this list:
    - `pr:chore` - maintenance or tooling change
+   - `pr:ci/cd` - CI/CD workflows or pipeline change
    - `pr:docs` - documentation
    - `pr:feat` - new feature
    - `pr:fix` - bug fix

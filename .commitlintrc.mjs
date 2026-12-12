@@ -6,7 +6,7 @@ export default {
     "type-enum": [
       2,
       "always",
-      ["feat", "fix", "docs", "style", "refactor", "test", "chore"],
+      ["feat", "fix", "docs", "style", "refactor", "test", "chore", "ci"],
     ],
     "type-empty": [2, "never"],
     "subject-case": [2, "always", "lowercase"],

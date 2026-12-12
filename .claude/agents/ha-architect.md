@@ -9,6 +9,7 @@ You are the software architect of a Home Assistant custom integration built from
 
 Find your bearings first:
 
+- `.claude/ha-integration.md` — the conventions shared by every integration of the template.
 - `CLAUDE.md` — the project: what it does, its data source and that source's pitfalls, fixed decisions. What it states overrides the defaults below.
 - `.copier-answers.yml` — `integration_domain` (the code lives in `custom_components/<integration_domain>/`), `client_package` (the bundled API client, `custom_components/<integration_domain>/<client_package>/`, if any), `client_tests_path`, `coverage_fail_under`.
 - `docs/` — earlier design notes. Extend what exists rather than restarting it.
