@@ -9,7 +9,6 @@ from homeassistant.components.update import UpdateEntity, UpdateEntityDescriptio
 from homeassistant.const import EntityCategory
 
 from .entity import PiHoleV6Entity
-from .helper import create_entity_id_name
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -114,7 +113,6 @@ class PiHoleV6UpdateEntity(PiHoleV6Entity, UpdateEntity):  # pyright: ignore[rep
     Attributes:
         entity_description (EntityDescription): The description of the entity.
         _attr_unique_id (str): The unique identifier of the entity.
-        entity_id (str): The entity id of the entity.
         entity_registry_enabled_default (Any): TODO
         _attr_title (Any): TODO
 
@@ -139,14 +137,9 @@ class PiHoleV6UpdateEntity(PiHoleV6Entity, UpdateEntity):  # pyright: ignore[rep
 
         """
 
-        name: str = coordinator.name
-
         super().__init__(api, coordinator, coordinator.name, server_unique_id)
         self.entity_description = description  # pyright: ignore[reportIncompatibleVariableOverride]
         self._attr_unique_id = f"{self._server_unique_id}/{description.key}"
-
-        raw_name: str = f"update.{name}_{description.key}"
-        self.entity_id = create_entity_id_name(raw_name)
 
         enabled_value: bool = self.get_entity_registry_enabled_value()
         self.entity_registry_enabled_default = enabled_value

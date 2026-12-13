@@ -13,7 +13,6 @@ from homeassistant.components.binary_sensor import (
 from homeassistant.components.binary_sensor.const import BinarySensorDeviceClass
 
 from .entity import PiHoleV6Entity
-from .helper import create_entity_id_name
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -82,7 +81,6 @@ class PiHoleV6BinarySensor(PiHoleV6Entity, BinarySensorEntity):  # pyright: igno
     Attributes:
         entity_description (EntityDescription): The description of the entity.
         _attr_unique_id (str): The unique identifier of the entity.
-        entity_id (str): The entity id of the entity.
 
     """
 
@@ -109,9 +107,6 @@ class PiHoleV6BinarySensor(PiHoleV6Entity, BinarySensorEntity):  # pyright: igno
         super().__init__(api, coordinator, name, server_unique_id)
         self.entity_description = description  # pyright: ignore[reportIncompatibleVariableOverride]
         self._attr_unique_id = f"{self._server_unique_id}/{description.key}"
-
-        raw_name: str = f"binary_sensor.{name}_{description.key}"
-        self.entity_id = create_entity_id_name(raw_name)
 
     @property
     def is_on(self) -> bool:  # pyright: ignore[reportIncompatibleVariableOverride]
