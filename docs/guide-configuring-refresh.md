@@ -35,37 +35,39 @@ slower rhythm, which is exactly where the saving comes from. No data is lost.
 
 Pressing the `Refresh data` button refreshes the `live` and `stats` coordinators at once, not the presence one.
 
-| Entity                                                | Coordinator                                              |
-| ----------------------------------------------------- | -------------------------------------------------------- |
-| `sensor.<service_name>_ads_blocked_today`             | `stats`                                                  |
-| `sensor.<service_name>_ads_percentage_blocked_today`  | `stats`                                                  |
-| `sensor.<service_name>_dns_queries_cached`            | `stats`                                                  |
-| `sensor.<service_name>_dns_queries_forwarded`         | `stats`                                                  |
-| `sensor.<service_name>_dns_queries_today`             | `stats`                                                  |
-| `sensor.<service_name>_dns_unique_domains`            | `stats`                                                  |
-| `sensor.<service_name>_domains_blocked`               | `stats`                                                  |
-| `sensor.<service_name>_ftl_info_message_count`        | `stats`                                                  |
-| `sensor.<service_name>_privacy_level`                 | `stats`                                                  |
-| `update.<service_name>_core_update_available`         | `stats`                                                  |
-| `update.<service_name>_docker_update_available`       | `stats`                                                  |
-| `update.<service_name>_ftl_update_available`          | `stats`                                                  |
-| `update.<service_name>_web_update_available`          | `stats`                                                  |
-| `binary_sensor.<service_name>_status`                 | `live`                                                   |
-| `button.<service_name>_*` (all 6 actions)             | `live`                                                   |
-| `device_tracker.*` (one per network device)           | `live` (and `presence` when enabled, for the state only) |
-| `sensor.<service_name>_auth_sessions`                 | `live`                                                   |
-| `sensor.<service_name>_configured_clients`            | `live`                                                   |
-| `sensor.<service_name>_cpu_temperature`               | `stats`                                                  |
-| `sensor.<service_name>_cpu_use`                       | `live`                                                   |
-| `sensor.<service_name>_dhcp_leases`                   | `live`                                                   |
-| `sensor.<service_name>_dns_queries_frequency`         | `live`                                                   |
-| `sensor.<service_name>_dns_unique_clients`            | `live`                                                   |
-| `sensor.<service_name>_memory_use`                    | `live`                                                   |
-| `sensor.<service_name>_remaining_until_blocking_mode` | `live`                                                   |
-| `sensor.<service_name>_seen_clients`                  | `live`                                                   |
-| `switch.<service_name>`                               | `live`                                                   |
-| `switch.<service_name>_group_*`                       | `live`                                                   |
-| `sensor.<service_name>_latest_data_refresh`           | `live` and `stats`                                       |
+The entity ids below are the English ones of a new installation (see the [entity list](guide-explained-entities.md)); use the ids of your installation.
+
+| Entity                                                                 | Coordinator                                              |
+| ---------------------------------------------------------------------- | -------------------------------------------------------- |
+| `sensor.<device_name>_ads_blocked_during_the_last_24_hours`            | `stats`                                                  |
+| `sensor.<device_name>_ads_percentage_blocked_during_the_last_24_hours` | `stats`                                                  |
+| `sensor.<device_name>_dns_queries_cached`                              | `stats`                                                  |
+| `sensor.<device_name>_dns_queries_forwarded`                           | `stats`                                                  |
+| `sensor.<device_name>_dns_queries_during_the_last_24_hours`            | `stats`                                                  |
+| `sensor.<device_name>_dns_unique_domains`                              | `stats`                                                  |
+| `sensor.<device_name>_domains_blocked`                                 | `stats`                                                  |
+| `sensor.<device_name>_ftl_diagnosis_messages_count`                    | `stats`                                                  |
+| `sensor.<device_name>_privacy_level`                                   | `stats`                                                  |
+| `update.<device_name>_core_update`                                     | `stats`                                                  |
+| `update.<device_name>_docker_update`                                   | `stats`                                                  |
+| `update.<device_name>_ftl_update`                                      | `stats`                                                  |
+| `update.<device_name>_web_interface_update`                            | `stats`                                                  |
+| `binary_sensor.<device_name>_status`                                   | `live`                                                   |
+| `button.<device_name>_*` (all 6 actions)                               | `live`                                                   |
+| `device_tracker.*` (one per network device)                            | `live` (and `presence` when enabled, for the state only) |
+| `sensor.<device_name>_active_sessions`                                 | `live`                                                   |
+| `sensor.<device_name>_configured_clients`                              | `live`                                                   |
+| `sensor.<device_name>_cpu_temperature`                                 | `stats`                                                  |
+| `sensor.<device_name>_cpu_usage`                                       | `live`                                                   |
+| `sensor.<device_name>_active_dhcp_leases`                              | `live`                                                   |
+| `sensor.<device_name>_average_number_of_dns_queries`                   | `live`                                                   |
+| `sensor.<device_name>_dns_unique_clients`                              | `live`                                                   |
+| `sensor.<device_name>_memory_usage`                                    | `live`                                                   |
+| `sensor.<device_name>_remaining_until_blocking_mode`                   | `live`                                                   |
+| `sensor.<device_name>_seen_clients`                                    | `live`                                                   |
+| `switch.<device_name>`                                                 | `live`                                                   |
+| `switch.<device_name>_group_*`                                         | `live`                                                   |
+| `sensor.<device_name>_latest_data_refresh`                             | `live` and `stats`                                       |
 
 `latest_data_refresh` is the only entity written by both: its state reports whichever coordinator
 refreshed last.
