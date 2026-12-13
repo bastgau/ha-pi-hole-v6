@@ -16,6 +16,8 @@ The second switch is a group switch to disable ad blocking on all my MacBooks.
 - **name:** [single] Macbook Air Bastien
 - **entity_id:** switch.pi_hole_group_single_macbook_air_bastien
 
+These are the English ids. In another Home Assistant language, the group part of the id may be translated (for example `switch.pi_hole_groupe_single_macbook_air_bastien` in French): use the ids shown in the settings of your entities.
+
 Before creating your dashboard card, ensure you have two dropdown menus and a script ready.
 
 #### Dropdown deactivating delays

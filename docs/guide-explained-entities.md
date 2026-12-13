@@ -2,7 +2,7 @@
 
 A few entities are disabled by default. You have to enable them to display / use them.
 
-The entities / services name is depending on the name of the service (_<service_name>_).
+Entity ids are built by Home Assistant as `<domain>.<device_name>_<entity_name>`: _<device_name>_ is the name of the Pi-hole device (the name of the service on a new installation), and _<entity_name>_ is the entity's name translated into your Home Assistant language. The ids below are the English ones. Installations created with an earlier version keep their old ids until **Recreate entity IDs** is used: see the [notice in the README](../README.md#pi-hole-v6-integration-for-home-assistant).
 
 ### Sensors
 
@@ -13,25 +13,25 @@ The entities / services name is depending on the name of the service (_<service_
 
 #### - Ads blocked during the last 24 hours
 
-**Name:** sensor.<service_name>\_ads_blocked_today  
+**Entity id (English):** sensor.<device_name>\_ads_blocked_during_the_last_24_hours  
 **Description:** Number of blocked queries during the last 24h.  
 **Unit**: ads
 
 #### - Ads percentage blocked during the last 24 hours
 
-**Name:** sensor.<service_name>\_ads_percentage_blocked_today  
+**Entity id (English):** sensor.<device_name>\_ads_percentage_blocked_during_the_last_24_hours  
 **Description:** Percent of blocked queries during the last 24h.  
 **Unit**: percentage
 
 #### - Average number of DNS queries
 
-**Name:** sensor.<service_name>\_dns_queries_frequency  
+**Entity id (English):** sensor.<device_name>\_average_number_of_dns_queries  
 **Description:** Average number of DNS queries per minute.  
 **Unit**: queries/minute
 
 #### - Configured clients
 
-**Name:** sensor.<service_name>\_configured_clients  
+**Entity id (English):** sensor.<device_name>\_configured_clients  
 **Description:** Total number of configured clients.  
 **Unit**: clients  
 **Attributes:** Information about the configured clients.
@@ -66,7 +66,7 @@ The entities / services name is depending on the name of the service (_<service_
 
 #### - Active DHCP leases
 
-**Name:** sensor.<service_name>\_dhcp_leases  
+**Entity id (English):** sensor.<device_name>\_active_dhcp_leases  
 **Description:** Total number of active DHCP leases.  
 **Unit**: leases  
 **Attributes:** Information about the active DHCP leases.
@@ -94,43 +94,43 @@ The entities / services name is depending on the name of the service (_<service_
 
 #### - DNS queries cached
 
-**Name:** sensor.<service_name>\_dns_queries_cached  
+**Entity id (English):** sensor.<device_name>\_dns_queries_cached  
 **Description:** Number of queries replied to from cache or local configuration.  
 **Unit**: queries
 
 #### - DNS queries during the last 24 hours
 
-**Name:** sensor.<service_name>\_dns_queries_today  
+**Entity id (English):** sensor.<device_name>\_dns_queries_during_the_last_24_hours  
 **Description:** Total number of queries during the last 24h.  
 **Unit**: queries
 
 #### - DNS queries forwarded
 
-**Name:** sensor.<service_name>\_dns_queries_forwarded  
+**Entity id (English):** sensor.<device_name>\_dns_queries_forwarded  
 **Description:** Number of queries that have been forwarded.  
 **Unit**: queries
 
 #### - DNS unique clients
 
-**Name:** sensor.<service_name>\_dns_unique_clients  
+**Entity id (English):** sensor.<device_name>\_dns_unique_clients  
 **Description:** Number of active clients (seen in the last 24h).  
 **Unit**: clients
 
 #### - DNS unique domains
 
-**Name:** sensor.<service_name>\_dns_unique_domains  
+**Entity id (English):** sensor.<device_name>\_dns_unique_domains  
 **Description:** Number of unique domains FTL knows.  
 **Unit**: domains
 
 #### - Domains blocked
 
-**Name:** sensor.<service_name>\_domains_blocked  
+**Entity id (English):** sensor.<device_name>\_domains_blocked  
 **Description:** Number of domain on your Pi-hole's gravity.  
 **Unit**: domains
 
 #### - FTL diagnosis messages count
 
-**Name:** sensor.<service_name>\_ftl_info_message_count  
+**Entity id (English):** sensor.<device_name>\_ftl_diagnosis_messages_count  
 **Description:** Total number of Pi-hole diagnosis messages.  
 **Unit**: messages  
 **Attributes:** Information about the FTL diagnosis messages.
@@ -151,7 +151,7 @@ The entities / services name is depending on the name of the service (_<service_
 
 #### - Remaining until blocking mode
 
-**Name:** sensor.<service_name>\_remaining_until_blocking_mode  
+**Entity id (English):** sensor.<device_name>\_remaining_until_blocking_mode  
 **Description:** Remaining seconds until blocking mode is automatically changed.  
 **Unit**: seconds
 
@@ -159,13 +159,13 @@ _This entity generates frequent and unnecessary data. To improve performance and
 
 #### - Seen clients
 
-**Name:** sensor.<service_name>\_seen_clients  
+**Entity id (English):** sensor.<device_name>\_seen_clients  
 **Description:** Total number of clients seen by FTL.  
 **Unit**: clients
 
 #### - Status
 
-**Name:** binary_sensor.<service_name>\_status  
+**Entity id (English):** binary_sensor.<device_name>\_status  
 **Description:** Blocking status  
 **Attributes:** Information about the Pi-hole instance.
 
@@ -199,28 +199,28 @@ Please refer to the Pi-hole documentation to understand the meaning of each of t
 
 #### - Flush the DNS logs
 
-**Name:** button.<service_name>\_action_flush_logs
+**Entity id (English):** button.<device_name>\_flush_the_dns_logs
 
 #### - Flush the network table
 
-**Name:** button.<service_name>\_action_flush_arp
+**Entity id (English):** button.<device_name>\_flush_the_network_table
 
 #### - Purge FTL diagnosis messages
 
-**Name:** button.<service_name>\_action_ftl_purge_diagnosis_messages
+**Entity id (English):** button.<device_name>\_purge_ftl_diagnosis_messages
 
 #### - Refresh data
 
-**Name:** button.<service_name>\_action_refresh_data  
+**Entity id (English):** button.<device_name>\_refresh_data  
 **Description:** Action to force the refresh of Pi-hole information in Home Assistant.
 
 #### - Restart pihole-FTL
 
-**Name:** button.<service_name>\_action_restartdns
+**Entity id (English):** button.<device_name>\_restart_pihole_ftl
 
 #### - Run gravity
 
-**Name:** button.<service_name>\_action_gravity
+**Entity id (English):** button.<device_name>\_run_gravity
 
 </details>
 
@@ -233,10 +233,10 @@ Please refer to the Pi-hole documentation to understand the meaning of each of t
 
 #### - Global switch
 
-**Name:** switch.<service_name>  
+**Entity id (English):** switch.<device_name>  
 **Description:** Switch to active or disable the ads blocking at Pi-hole instance level.
 
-The switch name is depending on the name of the service.
+The switch takes the name of the Pi-hole device.
 
 ```json
 {
@@ -252,7 +252,7 @@ The attributes `until_date` and `remaining_seconds` are existing only if the ads
 A new switch is created for each group in order to control it specifically.
 The switches name is depending on the name of the group.
 
-**Name:** switch.<service_name>\_group\_<group_name>  
+**Entity id (English):** switch.<device_name>\_group\_<group_name>  
 **Description:** Switch to active or disable the ads blocking at group level.  
 **Attributes:** Information about the group, as well as the list of clients associated with the group.
 
@@ -288,19 +288,19 @@ The attributes `until_date` and `remaining_seconds` are existing only if the ads
 
 #### - Core update
 
-**Name:** update.<service_name>\_core_update_available
+**Entity id (English):** update.<device_name>\_core_update
 
 #### - Docker update
 
-**Name:** update.<service_name>\_docker_update_available
+**Entity id (English):** update.<device_name>\_docker_update
 
 #### - FTL update
 
-**Name:** update.<service_name>\_ftl_update_available
+**Entity id (English):** update.<device_name>\_ftl_update
 
 #### - Web Interface update
 
-**Name:** update.<service_name>\_web_update_available
+**Entity id (English):** update.<device_name>\_web_interface_update
 
 </details>
 
@@ -315,7 +315,8 @@ The attributes `until_date` and `remaining_seconds` are existing only if the ads
 
 #### - Network device
 
-**Name:** device_tracker.<service_name>\_<mac_address\>  
+**Entity id (English):** `device_tracker.<network_device_name>`  
+**Note:** the id follows the name of the network device (its host name, or its MAC address when it has none). Trackers created with an earlier version keep `device_tracker.<service_name>_<mac_address>` until **Recreate entity IDs** is used.  
 **Description:** Presence of a network device known to Pi-hole. Reports `home` if the device made a DNS query within the away delay (240 seconds by default, see the [network device tracking guide](guide-network-device-tracking.md#away-delay)), according to the network table or, when the [presence refresh](guide-network-device-tracking.md#faster-arrival-detection) is enabled, to the query log. Reports `not_home` otherwise.  
 **Attributes:** Information about the network device.
 
@@ -342,7 +343,7 @@ The attributes `until_date` and `remaining_seconds` are existing only if the ads
 
 #### - Active sessions
 
-**Name:** sensor.<service_name>\_auth_sessions  
+**Entity id (English):** sensor.<device_name>\_active_sessions  
 **Description:** Total number of auth sessions.  
 **Unit**: sessions  
 **Attributes:** Information about the active sessions.
@@ -368,7 +369,7 @@ The attributes `until_date` and `remaining_seconds` are existing only if the ads
 
 #### - Account access
 
-**Name:** sensor.<service_name>\_account_access  
+**Entity id (English):** sensor.<device_name>\_account_access  
 **Description:** Kind of access of the account used by the integration, deduced from `GET /auth/sessions`.  
 **Values:**
 
@@ -381,7 +382,7 @@ The state is `unknown` until the first refresh, or if the current session is not
 
 #### - CPU temperature
 
-**Name:** sensor.<service_name>\_cpu_temperature  
+**Entity id (English):** sensor.<device_name>\_cpu_temperature  
 **Description:** Temperature of the CPU of the machine hosting Pi-hole, as reported by Pi-hole (no additional request).  
 **Unit**: °C  
 **Attributes:** The hot limit reported by Pi-hole, and the unit it uses.
@@ -397,7 +398,7 @@ The state is always in °C: if Pi-hole is configured to report °F or K, the val
 
 #### - CPU usage
 
-**Name:** sensor.<service_name>\_cpu_use  
+**Entity id (English):** sensor.<device_name>\_cpu_usage  
 **Description:** Amount of processing power utilized by the Pi-hole instance.  
 **Unit**: percentage  
 **Attributes:** Information about the CPU usage.
@@ -415,7 +416,7 @@ The state is always in °C: if Pi-hole is configured to report °F or K, the val
 
 #### - Latest data refresh
 
-**Name:** sensor.<service_name>\_latest_data_refresh  
+**Entity id (English):** sensor.<device_name>\_latest_data_refresh  
 **Description:** Last data update from the Pi-hole API.  
 **Unit**: date  
 **Attributes**: `live_data_refresh`, `stats_data_refresh` and `presence_data_refresh` (last refresh of each coordinator; the presence one stays empty while that coordinator has not read the query log). The state is the most recent of the three, and the sensor is written on each refresh of any of them.
@@ -424,7 +425,7 @@ _This entity generates frequent and unnecessary data. To improve performance and
 
 #### - Memory usage
 
-**Name:** sensor.<service_name>\_memory_use  
+**Entity id (English):** sensor.<device_name>\_memory_usage  
 **Description:** Amount of memory utilized by the Pi-hole instance.  
 **Unit**: percentage  
 **Attributes:** Information about the memory usage.
@@ -451,7 +452,7 @@ _This entity generates frequent and unnecessary data. To improve performance and
 
 #### - Privacy level
 
-**Name:** sensor.<service_name>\_privacy_level  
+**Entity id (English):** sensor.<device_name>\_privacy_level  
 **Description:** Privacy level set in Pi-hole (Settings → Privacy).  
 **Values:**
 
@@ -481,10 +482,11 @@ data:
   duration: "00:05:15"
 target:
   entity_id:
-    - switch.<service\_name>_group_single_xiaomi_mipad_6
+    - switch.<device\_name>_group_single_xiaomi_mipad_6
 ```
 
 > The duration is optional.  
+> Adapt the entity ids to the ones of your installation.  
 > Temporary deactivation of blocking works with the global switch (via native Pi-hole feature) or group switches (via Pi-hole V6 Integration).
 
 #### - Enable blocking
@@ -498,8 +500,10 @@ action: pi_hole_v6.enable
 target:
   entity_id:
     - switch.pi_hole
-    - switch.<service\_name>_group_single_xiaomi_mi_tv_box
+    - switch.<device\_name>_group_single_xiaomi_mi_tv_box
 data: {}
 ```
+
+> Adapt the entity ids to the ones of your installation.
 
 </details>
