@@ -15,6 +15,14 @@ Original component : [Pi-hole](https://www.home-assistant.io/integrations/pi_hol
 
 > The Pi-hole integration allows you to retrieve statistics and interact with a Pi-hole system.
 
+> [!IMPORTANT]
+> **Entity ids now follow Home Assistant's naming.**
+> The integration no longer forces its own entity ids. As in core integrations, Home Assistant builds them from the area (when "Recreate entity IDs" is used), the device name and the entity's name, translated into your Home Assistant language when Home Assistant supports native entity ids for it.
+>
+> - **Already installed?** Nothing changes: your ids, history and automations are kept.
+> - **Want ids that include the area and your device name?** Open the Pi-hole device (or select entities in Settings > Devices & services > Entities) and use **Recreate entity IDs**. History and statistics are kept. Then check the automations, scripts and dashboards that use the old ids.
+> - **New installation, new group or new network device?** Ids follow the new naming at once, for example `sensor.pi_hole_cpu_usage` (was `sensor.pi_hole_cpu_use`) and `device_tracker.my_phone` (was `device_tracker.pi_hole_aa_bb_cc_dd_ee_ff`). The [entity list](docs/guide-explained-entities.md) gives the English ids.
+
 ## Description
 
 Due to major changes in the Pi-hole API, the native integration with Home Assistant was no longer functional for several months in 2025, until August 2025.

@@ -4,8 +4,10 @@
 
 The following sensors generate **frequent and unnecessary data**. To **reduce database size** and **improve performance**, exclude them from the recorder:
 
-- `sensor.<service_name>_latest_data_refresh`
-- `sensor.<service_name>_remaining_until_blocking_mode`
+- `sensor.<device_name>_latest_data_refresh`
+- `sensor.<device_name>_remaining_until_blocking_mode`
+
+These are the English ids. In another Home Assistant language, the end of the id may be translated (for example `sensor.pi_hole_derniere_actualisation_des_donnees` in French): copy the real id from the entity settings.
 
 ## Slow down the statistics coordinator
 
@@ -23,9 +25,11 @@ trackers. See the [refresh guide](guide-configuring-refresh.md) for the details.
 recorder:
   exclude:
     entities:
-      - sensor.<service_name>_latest_data_refresh
-      - sensor.<service_name>_remaining_until_blocking_mode
+      - sensor.<device_name>_latest_data_refresh
+      - sensor.<device_name>_remaining_until_blocking_mode
 ```
+
+Replace these ids by the ones shown in the settings of your entities.
 
 2. Restart Home Assistant to apply changes.
 
