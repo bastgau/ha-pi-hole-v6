@@ -158,7 +158,7 @@ After "Recreate entity IDs" with the device renamed "Pi-hole (Pi4)" in area "Ser
 
 ## 6. Other languages
 
-Which languages give translated ids **[src]**: the integration ships `cs, de, el, en, es, fr, nl, no, pl, pt-BR, ru, sk, sv, tr, uk`. Of these, `cs, de, es, fr, nl, pl, pt-BR, sk, sv, tr` are in `NATIVE_ENTITY_IDS` and give ids in that language; `el, ru, uk` are not, and give English ids. `no.json` is never loaded: Home Assistant's Norwegian Bokmål code is `nb` (which is native), so a `nb` user gets English names and English ids (pre-existing, see 9). A key missing from a language file falls back to English.
+Which languages give translated ids **[src]**: the integration ships `cs, de, el, en, es, fr, nb, nl, pl, pt-BR, ru, sk, sv, tr, uk`. Of these, `cs, de, es, fr, nb, nl, pl, pt-BR, sk, sv, tr` are in `NATIVE_ENTITY_IDS` and give ids in that language; `el, ru, uk` are not, and give English ids. The Norwegian file was named `no.json`, which Home Assistant never loads (its code is `nb`, used by core since 2023.6); it is renamed `nb.json` in this branch. A key missing from a language file falls back to English.
 
 Example, French (`fr.json` translates every key), entry "Pi-hole" **[calc]**:
 
@@ -259,7 +259,7 @@ Risks:
 - **[inf]** Automations matching `device_tracker.pi_hole_*` miss trackers created after the upgrade. Mitigation: release notes.
 - **[src]** Translations now shape fresh ids: rewording an entity name in `en.json` or another file changes the ids of entities created after that release. Add a review point to `CLAUDE.md` ("changing an entity name in a translation changes fresh entity ids").
 - **[src] Greek group placeholder**: `el.json` has `"Ομάδα {όνομα_ομάδας}"`. `_substitute_name_placeholders` raises `KeyError` on it: on the stable channel Home Assistant logs a warning and shows the raw text for every group (all Greek group switches display the same name); on beta/dev channels it raises `HomeAssistantError` (`entity.py:739-760`). Ids are unaffected (Greek is not native, ids are English). Pre-existing; fix to `{group_name}` in this branch (test 10).
-- **[src] Norwegian file name**: `no.json` does not match Home Assistant's `nb`; Norwegian users get English names. Pre-existing; renaming to `nb.json` would make ids Norwegian for those users' new entities. Not done here (question 4).
+- **[src] Norwegian file name**: `no.json` did not match Home Assistant's `nb`, so Norwegian users got English names. Renamed to `nb.json` in this branch (maintainer decision): their names, and the ids of their new entities, are now Norwegian where translated.
 - **[inf]** The frontend's "Recreate entity IDs" dialog may or may not offer to update references; the notice wording assumes it does not. Check in the 2026.11 frontend before release.
 
 Open questions for the maintainer:
@@ -267,6 +267,6 @@ Open questions for the maintainer:
 1. ~~Tracker base~~: decided, B. ~~Group switch base~~: moot, Home Assistant's default gives `group_<name>` in English.
 2. **Release level.** Fresh ids change for 19 server-device entities in English and for all of them in native non-English languages; existing installs are untouched. Recommendation: a **minor** release (not a patch) with a "Breaking changes" section at the top of the notes, since no existing installation changes without the user's action. A major version is defensible if you consider documented ids part of the interface.
 3. **Main switch**: approve moving it to `has_entity_name = True` / `_attr_name = None` (4.3)? Its id is unchanged; its displayed name follows a renamed device.
-4. **Norwegian**: rename `no.json` to `nb.json` in a separate change?
+4. ~~Norwegian~~: decided, `no.json` renamed to `nb.json` in this branch.
 5. **README FAQ**: is the notice enough, or also a FAQ entry "How do I get the area in my entity ids?"
 6. **Notice lifetime**: keep the README notice for how many releases?
