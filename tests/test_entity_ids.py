@@ -32,6 +32,7 @@ from pytest_homeassistant.common import MockConfigEntry
 
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.const import CONF_NAME, CONF_PASSWORD, CONF_URL, Platform
+from homeassistant.generated.languages import LANGUAGES
 from homeassistant.helpers import area_registry as ar, device_registry as dr, entity_registry as er
 
 if TYPE_CHECKING:
@@ -348,6 +349,24 @@ async def test_partial_translation_falls_back_to_english(world: World) -> None:
         == "sensor.pi_hole_werbung_heute_blockiert"
     )
     assert world.registry_id(entry, Platform.SWITCH, "<entry>/Pi-hole_group_kids") == "switch.pi_hole_gruppe_kids"
+
+
+async def test_norwegian_bokmal_translation_is_loaded(world: World) -> None:
+    """Home Assistant's Norwegian code is `nb` (native): nb.json is loaded and shapes the ids."""
+    world.hass.config.language = "nb"
+    entry = await world.load()
+
+    assert (
+        world.registry_id(entry, Platform.SENSOR, "<entry>/ads_blocked_today")
+        == "sensor.pi_hole_annonser_blokkert_i_dag"
+    )
+    assert world.registry_id(entry, Platform.SWITCH, "<entry>/Pi-hole_group_kids") == "switch.pi_hole_gruppe_kids"
+
+
+def test_no_translation_file_uses_an_unknown_language_code() -> None:
+    """Every translation file is named after a language Home Assistant knows (`nb`, not `no`)."""
+    translations = Path(__file__).parent.parent / "custom_components" / "pi_hole_v6" / "translations"
+    assert {path.stem for path in translations.glob("*.json")} <= set(LANGUAGES)
 
 
 # --------------------------------------------------------------------------------------------------
