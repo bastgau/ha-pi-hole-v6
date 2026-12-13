@@ -28,7 +28,7 @@ from .const import (
     DEFAULT_ENABLE_DEVICE_TRACKER,
     DOMAIN,
 )
-from .helper import create_entity_id_name, get_consider_home, parse_mac_list
+from .helper import get_consider_home, parse_mac_list
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -431,7 +431,6 @@ class PiHoleV6DeviceTracker(  # pyright: ignore[reportIncompatibleVariableOverri
         _reported_connected (bool | None): The last connection state written to the state machine, None before the first one.
         _attr_unique_id (str): The unique identifier of the entity.
         _attr_device_info (DeviceInfo): The device information of the entity, holding only the MAC connection of the tracked device.
-        entity_id (str): The entity id of the entity.
 
     """
 
@@ -479,10 +478,6 @@ class PiHoleV6DeviceTracker(  # pyright: ignore[reportIncompatibleVariableOverri
         self._attr_unique_id = f"{server_unique_id}/{self._mac}"
         # Only the MAC connection: it resolves to the device created in `async_setup_entry`.
         self._attr_device_info = DeviceInfo(connections={(dr.CONNECTION_NETWORK_MAC, self._mac)})
-
-        name: str = coordinator.name
-        raw_name: str = f"device_tracker.{name}_{self._mac.replace(':', '_')}"
-        self.entity_id = create_entity_id_name(raw_name)
 
     def _find_device(self) -> dict[str, Any] | None:
         """Find the current network device entry for this MAC address.

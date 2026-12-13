@@ -27,7 +27,6 @@ from .const import (
     PRIVACY_LEVELS,
 )
 from .entity import PiHoleV6Entity
-from .helper import create_entity_id_name
 
 if TYPE_CHECKING:
     from homeassistant.core import HomeAssistant
@@ -295,7 +294,6 @@ class PiHoleV6Sensor(PiHoleV6Entity, SensorEntity):  # pyright: ignore[reportInc
         _unrecorded_attributes (frozenset[str]): The state attributes excluded from the recorder.
         _extra_coordinators (Any): TODO
         _attr_unique_id (str): The unique identifier of the entity.
-        entity_id (str): The entity id of the entity.
 
     """
 
@@ -336,9 +334,6 @@ class PiHoleV6Sensor(PiHoleV6Entity, SensorEntity):  # pyright: ignore[reportInc
         self._extra_coordinators: list[DataUpdateCoordinator[Any]] = extra_coordinators or []
         self.entity_description = description  # pyright: ignore[reportIncompatibleVariableOverride]
         self._attr_unique_id = f"{self._server_unique_id}/{description.key}"
-
-        raw_name: str = f"sensor.{name}_{description.key}"
-        self.entity_id = create_entity_id_name(raw_name)
 
     async def async_added_to_hass(self) -> None:
         """Subscribe to the coordinators the sensor is not attached to."""

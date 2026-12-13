@@ -164,7 +164,7 @@
     },
     "switch": {
       "group": {
-        "name": "Ομάδα {όνομα_ομάδας}"
+        "name": "Ομάδα {group_name}"
       }
     },
     "update": {
