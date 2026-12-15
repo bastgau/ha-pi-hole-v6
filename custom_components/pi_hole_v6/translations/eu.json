@@ -1,0 +1,268 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "Zerbitzua dagoeneko konfiguratuta dago.",
+      "cannot_connect": "Ezin izan da zerbitzarira konektatu haren ziurtagiria irakurtzeko. Ziurtatu zerbitzariaren helbidea zuzena dela.",
+      "reauth_successful": "Berriro autentifikatu da.",
+      "reconfigure_successful": "Berriro konfiguratu da."
+    },
+    "error": {
+      "incorrect_data_expected": "Ezin izan dira datuak egitura egokian eskuratu.",
+      "cannot_connect": "Ezin izan da zerbitzarira konektatu. Ziurtatu zerbitzariaren helbidea eta ataka zuzenak direla.",
+      "invalid_auth": "Pasahitz baliogabea eman da. Ziurtatu pasahitza zuzena dela.",
+      "invalid_path": "API bide baliogabea zehaztu da. Egiaztatu amaiera-puntuaren URLa.",
+      "untrusted_certificate": "Pi-hole-aren ziurtagiria ez da fidagarria. Berretsi haren hatz-marka jarraitzeko.",
+      "certificate_changed": "Pi-hole-aren ziurtagiria ez dator bat lehenago berretsi zenuenarekin.",
+      "certificate_not_confirmed": "Jarraitzeko, berretsi hatz-marka bat datorrela.",
+      "already_configured": "Zerbitzua dagoeneko konfiguratuta dago."
+    },
+    "step": {
+      "user": {
+        "data": {
+          "name": "Izena",
+          "password": "Pasahitza",
+          "url": "Helbidea",
+          "verify_ssl": "Egiaztatu Pi-hole-aren ziurtagiria"
+        },
+        "data_description": {
+          "password": "Saioa hasteko erabiliko den pasahitza",
+          "url": "Zure Pi-hole-aren URLa edo helbidea (adib.: {example_url}). Erabili https:// ahal den guztietan: http:// erabiliz gero, pasahitza eta saioa zifratu gabe bidaltzen dira zure sarean.",
+          "verify_ssl": "Mantendu gaituta. Zerbitzaria benetan zure Pi-hole-a dela egiaztatzen du. Desgaitzen baduzu, zure sareko edonork atzeman dezake pasahitza. Pi-hole-aren ziurtagiri autosinatuak ez du egiaztapen hau gaindituko, desgaitzen ez baduzu behintzat."
+        },
+        "description": "Integrazio honen bidez, estatistikak eskura ditzakezu eta Pi-hole V6 sistema batekin elkarreragin dezakezu.",
+        "title": "Pi-hole V6"
+      },
+      "reauth_confirm": {
+        "data": {
+          "password": "Pasahitza"
+        },
+        "data_description": {
+          "password": "Saioa hasteko erabiliko den pasahitza"
+        },
+        "description": "Pantaila honetatik, Pi-hole instantziara sartzeko pasahitza alda dezakezu.",
+        "title": "Pi-hole V6"
+      },
+      "pin_certificate": {
+        "data": {
+          "confirm_certificate": "Hatz-marka hau nire Pi-hole-ak erakusten duenarekin alderatu dut"
+        },
+        "data_description": {
+          "confirm_certificate": "Berretsi soilik goiko hatz-marka zure Pi-hole-ak erakusten duen bera bada."
+        },
+        "description": "Zure Pi-hole-ak aurkezten duen ziurtagiria ez dago autoritate fidagarri batek sinatuta, adibidez lehenetsitako ziurtagiri autosinatua. Haren SHA-256 hatz-marka hau da:\n\n`{fingerprint}`\n\nBerretsi aurretik, alderatu zure Pi-hole-ak `{url}` helbiderako erakusten duen hatz-markarekin: exekutatu `openssl x509 -in /etc/pihole/tls.pem -noout -fingerprint -sha256` Pi-hole-an (ez kontuan hartu `sha256 Fingerprint=` aurrizkia), edo begiratu ziurtagiriaren xehetasunak nabigatzailean. Berresteak ziurtagiri hau bakarrik jotzen du fidagarritzat: geroago aldatzen bada, berria berresteko eskatuko zaizu.",
+        "title": "Berretsi Pi-hole-aren ziurtagiria"
+      },
+      "reconfigure": {
+        "title": "Berriro konfiguratu Pi-hole V6",
+        "description": "Aldatu Pi-hole honen helbidea, pasahitza edo ziurtagiriaren egiaztapena. Izena, entitateak eta haien historia mantendu egiten dira. Beste Pi-hole bat adierazten baduzu, entitate berek beren historia mantentzen dute eta zerbitzari berrian jarraitzen dute.",
+        "data": {
+          "url": "Helbidea",
+          "password": "Pasahitza",
+          "verify_ssl": "Egiaztatu Pi-hole-aren ziurtagiria"
+        },
+        "data_description": {
+          "url": "Zure Pi-hole-aren URLa edo helbidea (adib.: {example_url}). Erabili https:// ahal den guztietan: http:// erabiliz gero, pasahitza eta saioa zifratu gabe bidaltzen dira zure sarean.",
+          "password": "Utzi hutsik uneko pasahitza mantentzeko.",
+          "verify_ssl": "Mantendu gaituta. Zerbitzaria benetan zure Pi-hole-a dela egiaztatzen du. Desgaitzen baduzu, zure sareko edonork atzeman dezake pasahitza. Pi-hole-aren ziurtagiri autosinatuak ez du egiaztapen hau gaindituko, desgaitzen ez baduzu behintzat."
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "update_interval_live": "Denbora errealeko freskatze-maiztasuna (segundoak)",
+          "update_interval_stats": "Estatistiken freskatze-maiztasuna (segundoak)",
+          "enable_device_tracker": "Gaitu sareko gailuen jarraipena",
+          "device_tracker_whitelist": "Erabili helbide-zerrenda baimen-zerrenda gisa",
+          "device_tracker_mac_list": "Iragazitako helbideak",
+          "device_tracker_consider_home": "Etxetik kanpo dagoela adierazteko atzerapena (segundoak)",
+          "device_tracker_stale_days": "Gailu inaktiboak baztertzeko epea (egunak)",
+          "update_interval_presence": "Presentziaren freskatze-maiztasuna (segundoak)"
+        },
+        "data_description": {
+          "update_interval_live": "Zure Pi-hole-aren uneko egoera islatzen duten entitateak zenbatero freskatzen diren: zerbitzuaren eta blokeoaren egoera, etengailuak eta denbora errealeko adierazleak. Balioa txikitzeak aginte-panela erreaktiboagoa egiten du, zure Pi-hole-ari eskaera gehiago eginda. Lehenetsia: 120 segundo.",
+          "update_interval_stats": "Kontagailu metatuak eta aldizkako egiaztapenak zenbatero freskatzen diren. Haien balioak etengabe aldatzen dira, baina joera gisa baino ez dute esanahirik; beraz, tarte luzeago batek recorder datu-basean idatzitako errenkada kopurua murrizten du daturik galdu gabe. Denbora errealeko freskatze-maiztasunaren berdina edo handiagoa izan behar du. Lehenetsia: 300 segundo.",
+          "enable_device_tracker": "Lehenespenez desgaituta. Gaitzen bada, sareko gailuen zerrenda eskuratzen du Pi-hole-tik device_tracker entitateak sortzeko.",
+          "device_tracker_whitelist": "Gaituta badago, zerrendako helbideen jarraipena bakarrik egiten da. Desgaituta badago, zerrendako helbideak baztertu egiten dira eta gainerako guztien jarraipena egiten da.",
+          "device_tracker_mac_list": "MAC helbide bat (edo Pi-hole-aren sasi-MAC bat, adib. IP-192.168.1.10) edo IP helbide bat lerro bakoitzeko, edo komaz bereizita. IP helbideak gailu baten uneko IParekin bat datoz, eta IPa aldatzen bada, baliteke bat etortzeari uztea. Utzi hutsik iragazketa desgaitzeko.",
+          "device_tracker_consider_home": "Gailu bat etxetik kanpo dagoela adierazten da azken DNS kontsultatik atzerapen honetan ezarritako denbora baino gehiago igaro denean. Lehenetsia: 240 segundo, gutxienez 60. Irteerak denbora errealeko hurrengo freskatzean hautematen dira; beraz, gehieneko atzerapena epe hau gehi denbora errealeko freskatze-tartea da.",
+          "device_tracker_stale_days": "0 balioak desgaitu egiten du, 30 da lehenetsia. Azken DNS kontsultatik egun kopuru honetan ezarritakoa baino egun gehiago igaro zaizkien gailuei, edo inoiz kontsultarik egin ez dutenei, ez zaie entitaterik sortzen. Ezarpen honek ez ditu inoiz kentzen lehendik dauden entitateak: ezabatu eskuz, gehiago nahi ez badituzu. Ez du eraginik helbide-zerrenda baimen-zerrenda gisa erabiltzen denean.",
+          "update_interval_presence": "0 balioak desgaitu egiten du (lehenetsia). Ezartzen bada, 15 eta 300 segundo artean (30 balio egokia da), sareko gailuen jarraipen-entitateek Pi-hole-aren azken DNS kontsultak ere irakurtzen dituzte maiztasun horrekin; horrela, etxera itzultzen den gailu bat gutxi gorabehera atzerapen horren barruan jakinarazten da, gehienez minutu batzuk igaro beharrean. Ziklo bakoitzak saio-hasiera bat eta eskaera gutxi batzuk gehitzen dizkio zure Pi-hole-ari. Bezeroen helbideak eta orduak soilik gordetzen dira: kontsultatutako domeinuak ez dira inoiz gordetzen, erregistratzen ezta diagnostikoetan sartzen ere. Denbora errealeko freskatze-maiztasuna baino handiagoa ezar daiteke, baina orduan ez du ia baliorik. Ez du eraginik sareko gailuen jarraipena desgaituta dagoenean. Birkargatu integrazioa aplikatzeko."
+        },
+        "description": "Aukera hauetako bat aldatu ondoren, zerbitzua birkargatu edo Home Assistant berrabiarazi behar da.",
+        "title": "Pi-hole V6"
+      }
+    },
+    "error": {
+      "invalid_update_interval_live": "Denbora errealeko freskatze-maiztasun baliogabea. Segundo 1 baino handiagoa eta 3600 segundo baino txikiagoa izan behar du.",
+      "invalid_update_interval_stats": "Estatistiken freskatze-maiztasun baliogabea. 60 eta 86400 segundo artean egon behar du, eta denbora errealeko freskatze-maiztasunaren berdina edo handiagoa izan.",
+      "invalid_consider_home": "Kanpoan dagoela jotzeko atzerapen baliogabea. 60 eta 86400 segundo artean egon behar du.",
+      "invalid_stale_days": "Egun kopuru baliogabea. 0 eta 3650 artean egon behar du.",
+      "invalid_update_interval_presence": "Presentziaren freskatze-maiztasun baliogabea. 0 (desgaituta) izan behar du, edo 15 eta 300 segundo artean egon."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "status": {
+        "name": "Egoera"
+      }
+    },
+    "device_tracker": {
+      "network_device": {
+        "name": "Sareko gailua"
+      }
+    },
+    "button": {
+      "action_flush_arp": {
+        "name": "Hustu sare-taula"
+      },
+      "action_flush_logs": {
+        "name": "Hustu DNS erregistroak"
+      },
+      "action_gravity": {
+        "name": "Exekutatu gravity"
+      },
+      "action_restartdns": {
+        "name": "Berrabiarazi pihole-FTL"
+      },
+      "action_refresh_data": {
+        "name": "Freskatu datuak"
+      },
+      "action_ftl_purge_diagnosis_messages": {
+        "name": "Garbitu FTL diagnostiko-mezuak"
+      }
+    },
+    "sensor": {
+      "ads_blocked_today": {
+        "name": "Azken 24 orduetan blokeatutako iragarkiak",
+        "unit_of_measurement": "iragarki"
+      },
+      "ads_percentage_blocked_today": {
+        "name": "Azken 24 orduetan blokeatutako iragarkien ehunekoa"
+      },
+      "seen_clients": {
+        "name": "Hautemandako bezeroak",
+        "unit_of_measurement": "bezero"
+      },
+      "dns_queries_today": {
+        "name": "Azken 24 orduetako DNS kontsultak",
+        "unit_of_measurement": "kontsulta"
+      },
+      "domains_blocked": {
+        "name": "Blokeatutako domeinuak",
+        "unit_of_measurement": "domeinu"
+      },
+      "dns_queries_frequency": {
+        "name": "DNS kontsulten batez besteko kopurua",
+        "unit_of_measurement": "kontsulta/min"
+      },
+      "dns_queries_cached": {
+        "name": "Cachean gordetako DNS kontsultak",
+        "unit_of_measurement": "kontsulta"
+      },
+      "dns_queries_forwarded": {
+        "name": "Birbidalitako DNS kontsultak",
+        "unit_of_measurement": "kontsulta"
+      },
+      "dns_unique_clients": {
+        "name": "DNS bezero bakarrak",
+        "unit_of_measurement": "bezero"
+      },
+      "dns_unique_domains": {
+        "name": "DNS domeinu bakarrak",
+        "unit_of_measurement": "domeinu"
+      },
+      "remaining_until_blocking_mode": {
+        "name": "Blokeo modura arte geratzen den denbora"
+      },
+      "latest_data_refresh": {
+        "name": "Datuen azken freskatzea"
+      },
+      "cpu_use": {
+        "name": "CPU erabilera"
+      },
+      "privacy_level": {
+        "name": "Pribatutasun-maila",
+        "state": {
+          "show_everything": "Erakutsi dena",
+          "hide_domains": "Ezkutatu domeinuak",
+          "hide_domains_and_clients": "Ezkutatu domeinuak eta bezeroak",
+          "anonymous": "Modu anonimoa"
+        }
+      },
+      "cpu_temperature": {
+        "name": "CPUaren tenperatura"
+      },
+      "memory_use": {
+        "name": "Memoria-erabilera"
+      },
+      "ftl_info_message_count": {
+        "name": "FTL diagnostiko-mezuen kopurua",
+        "unit_of_measurement": "mezu"
+      },
+      "configured_clients": {
+        "name": "Konfiguratutako bezeroak",
+        "unit_of_measurement": "bezero"
+      },
+      "dhcp_leases": {
+        "name": "DHCP esleipen aktiboak",
+        "unit_of_measurement": "esleipen"
+      },
+      "auth_sessions": {
+        "name": "Saio aktiboak",
+        "unit_of_measurement": "saio"
+      },
+      "account_access": {
+        "name": "Konturako sarbidea",
+        "state": {
+          "main_password": "Pasahitz nagusia",
+          "app_sudo": "Aplikazio-pasahitza (sudo)",
+          "app_no_sudo": "Aplikazio-pasahitza (sudo gabe)",
+          "restricted": "Mugatua"
+        }
+      }
+    },
+    "switch": {
+      "group": {
+        "name": "{group_name} taldea"
+      }
+    },
+    "update": {
+      "core_update_available": {
+        "name": "Core eguneratzea"
+      },
+      "docker_update_available": {
+        "name": "Docker eguneratzea"
+      },
+      "ftl_update_available": {
+        "name": "FTL eguneratzea"
+      },
+      "web_update_available": {
+        "name": "Web interfazearen eguneratzea"
+      }
+    }
+  },
+  "services": {
+    "disable": {
+      "name": "Desgaitu",
+      "description": "Konfiguratutako Pi-hole-a desgaitzen du denbora jakin batez.",
+      "fields": {
+        "duration": {
+          "description": "Pi-hole-ak desgaituta egon behar duen denbora.",
+          "name": "Iraupena"
+        }
+      }
+    },
+    "enable": {
+      "name": "Gaitu",
+      "description": "Konfiguratutako Pi-hole-a gaitzen du."
+    }
+  },
+  "exceptions": {
+    "unable_to_launch_action": {
+      "message": "Ezin da *{action}* ekintza abiarazi: {exception}"
+    }
+  }
+}
