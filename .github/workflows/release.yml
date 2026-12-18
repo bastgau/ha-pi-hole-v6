@@ -124,7 +124,7 @@ jobs:
 
       - name: "Create the release with the ZIP file"
         if: github.event_name == 'workflow_dispatch'
-        uses: softprops/action-gh-release@v3.0.5
+        uses: softprops/action-gh-release@v3.0.6
         with:
           tag_name: "${{ env.TAG }}"
           target_commitish: "${{ github.sha }}"
@@ -135,6 +135,6 @@ jobs:
 
       - name: "Upload the ZIP file to the release"
         if: github.event_name == 'release'
-        uses: softprops/action-gh-release@v3.0.5
+        uses: softprops/action-gh-release@v3.0.6
         with:
           files: ${{ github.workspace }}/custom_components/${{ env.INTEGRATION_DOMAIN }}/${{ env.INTEGRATION_DOMAIN }}.zip
