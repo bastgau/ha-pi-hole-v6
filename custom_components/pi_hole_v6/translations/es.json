@@ -2,24 +2,32 @@
   "config": {
     "abort": {
       "already_configured": "El servicio ya está configurado.",
-      "reauth_successful": "La reautenticación fue exitosa."
+      "reauth_successful": "La reautenticación fue exitosa.",
+      "cannot_connect": "No se ha podido conectar con el servidor para leer su certificado. Asegúrate de que la dirección del servidor es correcta.",
+      "reconfigure_successful": "La reconfiguración se ha realizado correctamente."
     },
     "error": {
       "incorrect_data_expected": "Error al recuperar los datos en la estructura correcta.",
       "cannot_connect": "Error al conectar con el servidor. Asegúrate de que la dirección del servidor y el puerto son correctos.",
       "invalid_auth": "Contraseña inválida introducida. Asegúrate de que tu contraseña es correcta.",
-      "invalid_path": "Ruta de API inválida especificada. Verifica la URL de la conexión."
+      "invalid_path": "Ruta de API inválida especificada. Verifica la URL de la conexión.",
+      "untrusted_certificate": "El certificado del Pi-hole no es de confianza. Confirma su huella para continuar.",
+      "certificate_changed": "El certificado del Pi-hole no coincide con el que confirmaste anteriormente.",
+      "certificate_not_confirmed": "Confirma que la huella coincide para continuar.",
+      "already_configured": "El servicio ya está configurado."
     },
     "step": {
       "user": {
         "data": {
           "name": "Nombre",
           "password": "Contraseña",
-          "url": "Dirección"
+          "url": "Dirección",
+          "verify_ssl": "Verificar el certificado del Pi-hole"
         },
         "data_description": {
           "password": "Contraseña a utilizar para la conexión",
-          "url": "URL o dirección de tu Pi-hole (es decir: {example_url})"
+          "url": "URL o dirección de tu Pi-hole (p. ej., {example_url}). Utiliza https:// siempre que sea posible: con http://, la contraseña y la sesión se envían sin cifrar por tu red.",
+          "verify_ssl": "Mantenlo activado. Comprueba que el servidor sea realmente tu Pi-hole. Si lo desactivas, cualquiera en tu red puede interceptar la contraseña. El certificado autofirmado de Pi-hole no superará esta comprobación a menos que la desactives."
         },
         "description": "Esta integración permite recuperar estadísticas e interactuar con un sistema Pi-hole V6.",
         "title": "Pi-hole V6"
@@ -31,8 +39,32 @@
         "data_description": {
           "password": "Contraseña a utilizar para la conexión"
         },
-        "description": "Desde esta pantalla, puede cambiar la contraseña para acceder a la instancia de Pi-hole.",
+        "description": "Desde esta pantalla, puedes cambiar la contraseña para acceder a la instancia de Pi-hole.",
         "title": "Pi-hole V6"
+      },
+      "pin_certificate": {
+        "data": {
+          "confirm_certificate": "He comparado esta huella con la que muestra mi Pi-hole"
+        },
+        "data_description": {
+          "confirm_certificate": "Confirma solo si la huella anterior es exactamente la que muestra tu Pi-hole."
+        },
+        "description": "Tu Pi-hole presenta un certificado que no está firmado por una autoridad de confianza, como su certificado autofirmado predeterminado. Su huella SHA-256 es:\n\n`{fingerprint}`\n\nCompárala con la huella que muestra tu Pi-hole para `{url}` antes de confirmar: ejecuta `openssl x509 -in /etc/pihole/tls.pem -noout -fingerprint -sha256` en el Pi-hole (ignora el prefijo `sha256 Fingerprint=`) o consulta los detalles del certificado en tu navegador. Al confirmar, solo se confía en este certificado: si cambia más adelante, se te pedirá que confirmes el nuevo.",
+        "title": "Confirmar el certificado del Pi-hole"
+      },
+      "reconfigure": {
+        "title": "Reconfigurar Pi-hole V6",
+        "description": "Cambia la dirección, la contraseña o la verificación del certificado de este Pi-hole. Se conservan el nombre, las entidades y su historial. Si apuntas a otro Pi-hole, las mismas entidades conservan su historial y continúan en el nuevo servidor.",
+        "data": {
+          "url": "Dirección",
+          "password": "Contraseña",
+          "verify_ssl": "Verificar el certificado del Pi-hole"
+        },
+        "data_description": {
+          "url": "URL o dirección de tu Pi-hole (p. ej.: {example_url}). Usa https:// siempre que sea posible: con http://, la contraseña y la sesión se envían sin cifrar por tu red.",
+          "password": "Déjalo vacío para mantener la contraseña actual.",
+          "verify_ssl": "Mantenlo activado. Comprueba que el servidor sea realmente tu Pi-hole. Si lo desactivas, cualquiera en tu red puede interceptar la contraseña. El certificado autofirmado de Pi-hole no superará esta comprobación a menos que la desactives."
+        }
       }
     }
   },
@@ -44,14 +76,20 @@
           "update_interval_stats": "Frecuencia de actualización de estadísticas (segundos)",
           "enable_device_tracker": "Activar el seguimiento de dispositivos de red",
           "device_tracker_whitelist": "Usar la lista de direcciones como lista blanca",
-          "device_tracker_mac_list": "Direcciones filtradas"
+          "device_tracker_mac_list": "Direcciones filtradas",
+          "device_tracker_consider_home": "Retardo de ausencia (segundos)",
+          "device_tracker_stale_days": "Ignorar dispositivos inactivos durante (días)",
+          "update_interval_presence": "Frecuencia de actualización de presencia (segundos)"
         },
         "data_description": {
-          "update_interval_live": "Con qué frecuencia se actualizan las entidades que reflejan el estado actual de su Pi-hole: estado del servicio y del bloqueo, interruptores e indicadores en tiempo real. Reducirla hace el panel más reactivo, a costa de más peticiones a su Pi-hole. Valor predeterminado: 120 segundos.",
+          "update_interval_live": "Con qué frecuencia se actualizan las entidades que reflejan el estado actual de tu Pi-hole: estado del servicio y del bloqueo, interruptores e indicadores en tiempo real. Reducirla hace el panel más reactivo, a costa de más peticiones a tu Pi-hole. Valor predeterminado: 120 segundos.",
           "update_interval_stats": "Con qué frecuencia se actualizan los contadores acumulativos y las comprobaciones periódicas. Sus valores cambian constantemente pero solo son significativos como tendencia, por lo que un intervalo mayor reduce el número de filas escritas en la base de datos del recorder sin perder ningún dato. Debe ser mayor o igual que la frecuencia de actualización en tiempo real. Valor predeterminado: 300 segundos.",
           "enable_device_tracker": "Desactivado de forma predeterminada. Si se activa, recupera la lista de dispositivos de red desde Pi-hole para crear entidades device_tracker.",
           "device_tracker_whitelist": "Si está activado, solo se rastrean las direcciones indicadas. Si está desactivado, las direcciones indicadas se excluyen y se rastrean todas las demás.",
-          "device_tracker_mac_list": "Una dirección MAC (o pseudo-MAC de Pi-hole, p. ej. IP-192.168.1.10) o dirección IP por línea, o separadas por comas. Las direcciones IP coinciden con la IP actual de un dispositivo y pueden dejar de coincidir si esta cambia. Déjelo vacío para desactivar el filtrado."
+          "device_tracker_mac_list": "Una dirección MAC (o pseudo-MAC de Pi-hole, p. ej. IP-192.168.1.10) o dirección IP por línea, o separadas por comas. Las direcciones IP coinciden con la IP actual de un dispositivo y pueden dejar de coincidir si esta cambia. Déjalo vacío para desactivar el filtrado.",
+          "device_tracker_consider_home": "Un dispositivo se marca como fuera de casa cuando ha transcurrido más tiempo desde su última consulta DNS que el indicado en este ajuste. Valor predeterminado: 240 segundos, mínimo 60. Las salidas se detectan en la siguiente actualización en tiempo real, por lo que la demora máxima es este retardo más el intervalo de actualización en tiempo real.",
+          "device_tracker_stale_days": "0 lo desactiva, 30 es el valor predeterminado. No se crea ninguna entidad para los dispositivos cuya última consulta DNS se haya realizado hace más días de los indicados o que nunca hayan hecho ninguna. Este ajuste nunca elimina las entidades que ya existen: elimínalas manualmente si ya no las quieres. No tiene efecto cuando la lista de direcciones se usa como lista blanca.",
+          "update_interval_presence": "0 lo desactiva (predeterminado). Si se establece, con un valor entre 15 y 300 segundos (30 es un buen valor), los rastreadores de dispositivos de red también leen las últimas consultas DNS de Pi-hole con esta frecuencia, de modo que la llegada a casa de un dispositivo se notifica en un plazo aproximado igual a este intervalo, en vez de tardar hasta varios minutos. Cada ciclo añade un inicio de sesión y unas pocas solicitudes a tu Pi-hole. Solo se guardan las direcciones de los clientes y las horas: los dominios consultados nunca se almacenan, registran ni incluyen en los diagnósticos. Se puede establecer un valor mayor que el intervalo de actualización en tiempo real, pero entonces es de poca utilidad. No tiene efecto cuando el seguimiento de dispositivos de red está desactivado. Recarga la integración para aplicarlo."
         },
         "description": "Después de modificar una de estas opciones, es necesario recargar el servicio o reiniciar Home Assistant.",
         "title": "Pi-hole V6"
@@ -59,7 +97,10 @@
     },
     "error": {
       "invalid_update_interval_live": "Frecuencia de actualización en tiempo real no válida. Debe ser mayor a 1 segundo y menor a 3600 segundos.",
-      "invalid_update_interval_stats": "Frecuencia de actualización de estadísticas no válida. Debe estar entre 60 y 86400 segundos, y ser mayor o igual que la frecuencia de actualización en tiempo real."
+      "invalid_update_interval_stats": "Frecuencia de actualización de estadísticas no válida. Debe estar entre 60 y 86400 segundos, y ser mayor o igual que la frecuencia de actualización en tiempo real.",
+      "invalid_consider_home": "Retardo de ausencia no válido. Debe estar entre 60 y 86400 segundos.",
+      "invalid_stale_days": "Número de días no válido. Debe estar entre 0 y 3650.",
+      "invalid_update_interval_presence": "Frecuencia de actualización de presencia no válida. Debe ser 0 (desactivada) o estar entre 15 y 300 segundos."
     }
   },
   "entity": {
@@ -90,23 +131,23 @@
         "name": "Actualizar datos"
       },
       "action_ftl_purge_diagnosis_messages": {
-        "name": "Purge FTL diagnosis messages"
+        "name": "Purgar los mensajes de diagnóstico de FTL"
       }
     },
     "sensor": {
       "ads_blocked_today": {
-        "name": "Anuncios bloqueados hoy",
+        "name": "Anuncios bloqueados en las últimas 24 horas",
         "unit_of_measurement": "anuncios"
       },
       "ads_percentage_blocked_today": {
-        "name": "Porcentaje de anuncios bloqueados hoy"
+        "name": "Porcentaje de anuncios bloqueados en las últimas 24 horas"
       },
       "seen_clients": {
         "name": "Clientes vistos",
         "unit_of_measurement": "clientes"
       },
       "dns_queries_today": {
-        "name": "Consultas DNS hoy",
+        "name": "Consultas DNS en las últimas 24 horas",
         "unit_of_measurement": "consultas"
       },
       "domains_blocked": {
@@ -114,8 +155,8 @@
         "unit_of_measurement": "dominios"
       },
       "dns_queries_frequency": {
-        "name": "Average number of DNS queries",
-        "unit_of_measurement": "queries/min"
+        "name": "Promedio de consultas DNS",
+        "unit_of_measurement": "consultas/min"
       },
       "dns_queries_cached": {
         "name": "Consultas DNS cacheadas",
@@ -140,18 +181,18 @@
         "name": "Última actualización de datos"
       },
       "cpu_use": {
-        "name": "CPU usage"
+        "name": "Uso de la CPU"
       },
       "memory_use": {
-        "name": "Memory usage"
+        "name": "Uso de memoria"
       },
       "ftl_info_message_count": {
-        "name": "FTL diagnosis messages count",
-        "unit_of_measurement": "messages"
+        "name": "Número de mensajes de diagnóstico de FTL",
+        "unit_of_measurement": "mensajes"
       },
       "configured_clients": {
-        "name": "Configured clients",
-        "unit_of_measurement": "clients"
+        "name": "Clientes configurados",
+        "unit_of_measurement": "clientes"
       },
       "dhcp_leases": {
         "name": "Concesiones DHCP activas",
@@ -160,6 +201,27 @@
       "auth_sessions": {
         "name": "Sesiones activas",
         "unit_of_measurement": "sesiones"
+      },
+      "privacy_level": {
+        "name": "Nivel de privacidad",
+        "state": {
+          "show_everything": "Mostrar todo",
+          "hide_domains": "Ocultar dominios",
+          "hide_domains_and_clients": "Ocultar dominios y clientes",
+          "anonymous": "Modo anónimo"
+        }
+      },
+      "cpu_temperature": {
+        "name": "Temperatura de la CPU"
+      },
+      "account_access": {
+        "name": "Acceso a la cuenta",
+        "state": {
+          "main_password": "Contraseña principal",
+          "app_sudo": "Contraseña de aplicación (sudo)",
+          "app_no_sudo": "Contraseña de aplicación (sin sudo)",
+          "restricted": "Restringido"
+        }
       }
     },
     "switch": {
@@ -178,7 +240,7 @@
         "name": "Actualización FTL"
       },
       "web_update_available": {
-        "name": "Actualización Web interface"
+        "name": "Actualización de la interfaz web"
       }
     }
   },
