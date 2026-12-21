@@ -39,7 +39,7 @@
         "data_description": {
           "password": "Contraseña a utilizar para la conexión"
         },
-        "description": "Desde esta pantalla, puede cambiar la contraseña para acceder a la instancia de Pi-hole.",
+        "description": "Desde esta pantalla, puedes cambiar la contraseña para acceder a la instancia de Pi-hole.",
         "title": "Pi-hole V6"
       },
       "pin_certificate": {
@@ -82,11 +82,11 @@
           "update_interval_presence": "Frecuencia de actualización de presencia (segundos)"
         },
         "data_description": {
-          "update_interval_live": "Con qué frecuencia se actualizan las entidades que reflejan el estado actual de su Pi-hole: estado del servicio y del bloqueo, interruptores e indicadores en tiempo real. Reducirla hace el panel más reactivo, a costa de más peticiones a su Pi-hole. Valor predeterminado: 120 segundos.",
+          "update_interval_live": "Con qué frecuencia se actualizan las entidades que reflejan el estado actual de tu Pi-hole: estado del servicio y del bloqueo, interruptores e indicadores en tiempo real. Reducirla hace el panel más reactivo, a costa de más peticiones a tu Pi-hole. Valor predeterminado: 120 segundos.",
           "update_interval_stats": "Con qué frecuencia se actualizan los contadores acumulativos y las comprobaciones periódicas. Sus valores cambian constantemente pero solo son significativos como tendencia, por lo que un intervalo mayor reduce el número de filas escritas en la base de datos del recorder sin perder ningún dato. Debe ser mayor o igual que la frecuencia de actualización en tiempo real. Valor predeterminado: 300 segundos.",
           "enable_device_tracker": "Desactivado de forma predeterminada. Si se activa, recupera la lista de dispositivos de red desde Pi-hole para crear entidades device_tracker.",
           "device_tracker_whitelist": "Si está activado, solo se rastrean las direcciones indicadas. Si está desactivado, las direcciones indicadas se excluyen y se rastrean todas las demás.",
-          "device_tracker_mac_list": "Una dirección MAC (o pseudo-MAC de Pi-hole, p. ej. IP-192.168.1.10) o dirección IP por línea, o separadas por comas. Las direcciones IP coinciden con la IP actual de un dispositivo y pueden dejar de coincidir si esta cambia. Déjelo vacío para desactivar el filtrado.",
+          "device_tracker_mac_list": "Una dirección MAC (o pseudo-MAC de Pi-hole, p. ej. IP-192.168.1.10) o dirección IP por línea, o separadas por comas. Las direcciones IP coinciden con la IP actual de un dispositivo y pueden dejar de coincidir si esta cambia. Déjalo vacío para desactivar el filtrado.",
           "device_tracker_consider_home": "Un dispositivo se marca como fuera de casa cuando ha transcurrido más tiempo desde su última consulta DNS que el indicado en este ajuste. Valor predeterminado: 240 segundos, mínimo 60. Las salidas se detectan en la siguiente actualización en tiempo real, por lo que la demora máxima es este retardo más el intervalo de actualización en tiempo real.",
           "device_tracker_stale_days": "0 lo desactiva, 30 es el valor predeterminado. No se crea ninguna entidad para los dispositivos cuya última consulta DNS se haya realizado hace más días de los indicados o que nunca hayan hecho ninguna. Este ajuste nunca elimina las entidades que ya existen: elimínalas manualmente si ya no las quieres. No tiene efecto cuando la lista de direcciones se usa como lista blanca.",
           "update_interval_presence": "0 lo desactiva (predeterminado). Si se establece, con un valor entre 15 y 300 segundos (30 es un buen valor), los rastreadores de dispositivos de red también leen las últimas consultas DNS de Pi-hole con esta frecuencia, de modo que la llegada a casa de un dispositivo se notifica en un plazo aproximado igual a este intervalo, en vez de tardar hasta varios minutos. Cada ciclo añade un inicio de sesión y unas pocas solicitudes a tu Pi-hole. Solo se guardan las direcciones de los clientes y las horas: los dominios consultados nunca se almacenan, registran ni incluyen en los diagnósticos. Se puede establecer un valor mayor que el intervalo de actualización en tiempo real, pero entonces es de poca utilidad. No tiene efecto cuando el seguimiento de dispositivos de red está desactivado. Recarga la integración para aplicarlo."
