@@ -131,7 +131,7 @@
         "name": "Actualizar datos"
       },
       "action_ftl_purge_diagnosis_messages": {
-        "name": "Purge FTL diagnosis messages"
+        "name": "Purgar los mensajes de diagnóstico de FTL"
       }
     },
     "sensor": {
@@ -155,8 +155,8 @@
         "unit_of_measurement": "dominios"
       },
       "dns_queries_frequency": {
-        "name": "Average number of DNS queries",
-        "unit_of_measurement": "queries/min"
+        "name": "Promedio de consultas DNS",
+        "unit_of_measurement": "consultas/min"
       },
       "dns_queries_cached": {
         "name": "Consultas DNS cacheadas",
@@ -181,18 +181,18 @@
         "name": "Última actualización de datos"
       },
       "cpu_use": {
-        "name": "CPU usage"
+        "name": "Uso de la CPU"
       },
       "memory_use": {
-        "name": "Memory usage"
+        "name": "Uso de memoria"
       },
       "ftl_info_message_count": {
-        "name": "FTL diagnosis messages count",
-        "unit_of_measurement": "messages"
+        "name": "Número de mensajes de diagnóstico de FTL",
+        "unit_of_measurement": "mensajes"
       },
       "configured_clients": {
-        "name": "Configured clients",
-        "unit_of_measurement": "clients"
+        "name": "Clientes configurados",
+        "unit_of_measurement": "clientes"
       },
       "dhcp_leases": {
         "name": "Concesiones DHCP activas",
@@ -240,7 +240,7 @@
         "name": "Actualización FTL"
       },
       "web_update_available": {
-        "name": "Actualización Web interface"
+        "name": "Actualización de la interfaz web"
       }
     }
   },
