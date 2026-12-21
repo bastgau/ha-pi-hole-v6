@@ -43,6 +43,8 @@ A complete list with explanations is available on this [page](docs/guide-explain
 
 The integration is currently translated in few langages :
 
+- Arabic (thanks [@A-AL-ANAZI](https://github.com/A-AL-ANAZI))
+- Basque (thanks [@jokinzengotita](https://github.com/jokinzengotita))
 - Czech (thanks [@kukulich](https://github.com/kukulich))
 - Dutch (thanks [@jverlaan](https://github.com/jverlaan))
 - English
@@ -54,7 +56,7 @@ The integration is currently translated in few langages :
 - Russian (thanks [@ProFiLeR4100](https://github.com/ProFiLeR4100))
 - Portuguese (Brazil) (thanks [@tangobones](https://github.com/tangobones))
 - Slovak (thanks [@milandzuris](https://github.com/milandzuris))
-- Spanish (thanks [@dmbuil](https://github.com/dmbuil))
+- Spanish (thanks [@dmbuil](https://github.com/dmbuil) and [@jokinzengotita](https://github.com/jokinzengotita))
 - Swedish (thanks [@aleexolsson](https://github.com/aleexolsson))
 - Turkish (thanks [@habil](https://github.com/habil))
 - Ukrainian (thanks [@ProFiLeR4100](https://github.com/ProFiLeR4100))
