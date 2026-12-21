@@ -136,18 +136,18 @@
     },
     "sensor": {
       "ads_blocked_today": {
-        "name": "Anuncios bloqueados hoy",
+        "name": "Anuncios bloqueados en las últimas 24 horas",
         "unit_of_measurement": "anuncios"
       },
       "ads_percentage_blocked_today": {
-        "name": "Porcentaje de anuncios bloqueados hoy"
+        "name": "Porcentaje de anuncios bloqueados en las últimas 24 horas"
       },
       "seen_clients": {
         "name": "Clientes vistos",
         "unit_of_measurement": "clientes"
       },
       "dns_queries_today": {
-        "name": "Consultas DNS hoy",
+        "name": "Consultas DNS en las últimas 24 horas",
         "unit_of_measurement": "consultas"
       },
       "domains_blocked": {
