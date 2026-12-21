@@ -1,6 +1,7 @@
 {
   "domain": "pi_hole_v6",
   "name": "Pi-hole V6 Integration",
+  "categories": ["computers_network.routers_network"],
   "codeowners": ["@bastgau"],
   "config_flow": true,
   "dependencies": [],
