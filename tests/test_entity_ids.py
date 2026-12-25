@@ -5,7 +5,9 @@ and the translated entity name. The tests load a real entry on all six platforms
 by fake ones filling the caches of the client, so nothing reaches the network.
 
 Translations: the harness loads the integration's own `translations/<language>.json` for the language in
-`hass.config.language`, so the French and the German cases run through the real loading path.
+`hass.config.language`, so every shipped language runs through the real loading path. The English ids are written
+out, because the guides list them. The ids of the other languages are read from the translation files, so rewording
+a translation breaks no test.
 """
 
 from __future__ import annotations
@@ -32,8 +34,9 @@ from pytest_homeassistant.common import MockConfigEntry
 
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.const import CONF_NAME, CONF_PASSWORD, CONF_URL, Platform
-from homeassistant.generated.languages import LANGUAGES
+from homeassistant.generated.languages import LANGUAGES, NATIVE_ENTITY_IDS
 from homeassistant.helpers import area_registry as ar, device_registry as dr, entity_registry as er
+from homeassistant.util import slugify
 
 if TYPE_CHECKING:
     from collections.abc import AsyncGenerator
@@ -45,6 +48,7 @@ if TYPE_CHECKING:
 INTEGRATION = "custom_components.pi_hole_v6"
 FIXTURES = Path(__file__).parent / "fixtures"
 TRANSLATIONS = Path(__file__).parent.parent / "custom_components" / "pi_hole_v6" / "translations"
+SHIPPED_LANGUAGES = sorted(path.stem for path in TRANSLATIONS.glob("*.json"))
 URL_1 = "https://pihole-1.example/api"
 URL_2 = "https://pihole-2.example/api"
 MAC_A = "aa:00:00:00:00:0a"
@@ -91,7 +95,7 @@ UPDATES: dict[str, str] = {
     "docker_update_available": "update.pi_hole_docker_update",
 }
 
-# Platform and unique id suffix of each server device entity, for the table above and the old 1.24 ids.
+# Platform and unique id suffix of each server device entity, for the table above and the old 1.25 ids.
 SERVER_ENTITIES: list[tuple[str, str, str]] = [
     *((Platform.SENSOR, key, entity_id) for key, entity_id in SENSORS.items()),
     *((Platform.BUTTON, key, entity_id) for key, entity_id in BUTTONS.items()),
@@ -99,18 +103,16 @@ SERVER_ENTITIES: list[tuple[str, str, str]] = [
     *((Platform.UPDATE, key, entity_id) for key, entity_id in UPDATES.items()),
 ]
 
-# Entity ids in French (`fr.json` translates every key).
-FRENCH: dict[str, str] = {
-    "cpu_use": "sensor.pi_hole_utilisation_du_processeur",
-    "ads_blocked_today": "sensor.pi_hole_publicites_bloquees_durant_les_24_dernieres_heures",
-    "cpu_temperature": "sensor.pi_hole_temperature_cpu",
-    "latest_data_refresh": "sensor.pi_hole_derniere_actualisation_des_donnees",
-    "remaining_until_blocking_mode": "sensor.pi_hole_temps_restant_avant_le_mode_de_blocage",
-    "action_gravity": "button.pi_hole_executer_gravity",
-    "action_refresh_data": "button.pi_hole_rafraichir_les_donnees",
-    "status": "binary_sensor.pi_hole_statut",
-    "core_update_available": "update.pi_hole_mise_a_jour_core",
-}
+
+def _entity_names(language: str) -> dict[str, Any]:
+    """Return the entity names of a translation file, by platform and translation key."""
+    return json.loads((TRANSLATIONS / f"{language}.json").read_text(encoding="utf-8"))["entity"]
+
+
+def _translated_id(language: str, domain: str, key: str, **placeholders: str) -> str:
+    """Return the entity id a "Pi-hole" entry gets in a language, in English when its file lacks the name."""
+    name = _entity_names(language).get(domain, {}).get(key, {}).get("name") or _entity_names("en")[domain][key]["name"]
+    return f"{domain}.{slugify(f'Pi-hole {name.format(**placeholders)}')}"
 
 
 def _network_device(label: str) -> dict[str, Any]:
@@ -265,7 +267,7 @@ async def test_fresh_install_english_ids(world: World) -> None:
 async def test_registry_fields_leave_the_id_to_home_assistant(world: World) -> None:
     """No entity registers a suggested object id; the base is the English name, None for the main entities."""
     entry = await world.load()
-    english = json.loads((TRANSLATIONS / "en.json").read_text(encoding="utf-8"))["entity"]
+    english = _entity_names("en")
 
     for domain, unique_id, _ in _all_unique_ids(world):
         registry_entry = world.entry_of(entry, domain, unique_id)
@@ -316,57 +318,35 @@ async def test_main_switch_friendly_name_follows_a_device_rename(world: World) -
 # --------------------------------------------------------------------------------------------------
 
 
-async def test_native_language_gives_translated_ids(world: World) -> None:
-    """French is a native entity id language: the ids come from fr.json, the group included."""
-    world.hass.config.language = "fr"
+@pytest.mark.parametrize(
+    "language", [language for language in SHIPPED_LANGUAGES if language in NATIVE_ENTITY_IDS and language != "en"]
+)
+async def test_native_language_gives_translated_ids(world: World, language: str) -> None:
+    """In a native entity id language, the ids come from its file, and from English for the names it lacks."""
+    world.hass.config.language = language
     entry = await world.load()
 
-    for key, entity_id in FRENCH.items():
-        domain = entity_id.split(".", 1)[0]
-        assert world.registry_id(entry, domain, f"<entry>/{key}") == entity_id
-    assert world.registry_id(entry, Platform.SWITCH, "<entry>/Pi-hole_group_kids") == "switch.pi_hole_groupe_kids"
+    for domain, key, _ in SERVER_ENTITIES:
+        assert world.registry_id(entry, domain, f"<entry>/{key}") == _translated_id(language, domain, key), key
+    group_id = _translated_id(language, Platform.SWITCH, "group", group_name="Kids")
+    assert world.registry_id(entry, Platform.SWITCH, "<entry>/Pi-hole_group_kids") == group_id
     assert world.registry_id(entry, Platform.SWITCH, "<entry>/Switch") == "switch.pi_hole"
     assert world.registry_id(entry, Platform.DEVICE_TRACKER, MAC_A) == "device_tracker.device_a_lan"
 
 
-async def test_non_native_language_gives_english_ids(world: World) -> None:
-    """Russian ships a translation but is not a native entity id language: the ids stay English."""
-    world.hass.config.language = "ru"
+@pytest.mark.parametrize("language", [language for language in SHIPPED_LANGUAGES if language not in NATIVE_ENTITY_IDS])
+async def test_non_native_language_gives_english_ids(world: World, language: str) -> None:
+    """A language that ships a translation without being a native entity id language keeps the English ids."""
+    world.hass.config.language = language
     entry = await world.load()
 
     for domain, unique_id, entity_id in _all_unique_ids(world):
         assert world.registry_id(entry, domain, unique_id) == entity_id, unique_id
 
 
-async def test_partial_translation_falls_back_to_english(world: World) -> None:
-    """German lacks `cpu_temperature`: its id is English next to German ones."""
-    world.hass.config.language = "de"
-    entry = await world.load()
-
-    assert world.registry_id(entry, Platform.SENSOR, "<entry>/cpu_temperature") == "sensor.pi_hole_cpu_temperature"
-    assert (
-        world.registry_id(entry, Platform.SENSOR, "<entry>/ads_blocked_today")
-        == "sensor.pi_hole_werbung_heute_blockiert"
-    )
-    assert world.registry_id(entry, Platform.SWITCH, "<entry>/Pi-hole_group_kids") == "switch.pi_hole_gruppe_kids"
-
-
-async def test_norwegian_bokmal_translation_is_loaded(world: World) -> None:
-    """Home Assistant's Norwegian code is `nb` (native): nb.json is loaded and shapes the ids."""
-    world.hass.config.language = "nb"
-    entry = await world.load()
-
-    assert (
-        world.registry_id(entry, Platform.SENSOR, "<entry>/ads_blocked_today")
-        == "sensor.pi_hole_annonser_blokkert_i_dag"
-    )
-    assert world.registry_id(entry, Platform.SWITCH, "<entry>/Pi-hole_group_kids") == "switch.pi_hole_gruppe_kids"
-
-
 def test_no_translation_file_uses_an_unknown_language_code() -> None:
     """Every translation file is named after a language Home Assistant knows (`nb`, not `no`)."""
-    translations = Path(__file__).parent.parent / "custom_components" / "pi_hole_v6" / "translations"
-    assert {path.stem for path in translations.glob("*.json")} <= set(LANGUAGES)
+    assert set(SHIPPED_LANGUAGES) <= set(LANGUAGES)
 
 
 # --------------------------------------------------------------------------------------------------
@@ -374,8 +354,8 @@ def test_no_translation_file_uses_an_unknown_language_code() -> None:
 # --------------------------------------------------------------------------------------------------
 
 
-def _preregister_as_1_24(world: World, entry: MockConfigEntry) -> dict[tuple[str, str], str]:
-    """Create the registry entries the way 1.24.0 left them, and return their entity ids by (domain, unique id)."""
+def _preregister_as_1_25(world: World, entry: MockConfigEntry) -> dict[tuple[str, str], str]:
+    """Create the registry entries the way 1.25.0 left them, and return their entity ids by (domain, unique id)."""
     registry = er.async_get(world.hass)
     old_ids: dict[tuple[str, str], str] = {}
 
@@ -401,9 +381,9 @@ def _preregister_as_1_24(world: World, entry: MockConfigEntry) -> dict[tuple[str
 
 
 async def test_upgrade_keeps_the_entity_ids(world: World) -> None:
-    """Entities registered by 1.24.0 keep their id and unique id; only the registry fields are rewritten."""
+    """Entities registered by 1.25.0 keep their id and unique id; only the registry fields are rewritten."""
     entry = world.add_entry()
-    old_ids = _preregister_as_1_24(world, entry)
+    old_ids = _preregister_as_1_25(world, entry)
     assert old_ids[Platform.SENSOR, f"{entry.entry_id}/cpu_use"] == "sensor.pi_hole_cpu_use"
 
     await world.setup(entry)
@@ -454,7 +434,7 @@ async def test_regeneration_uses_the_area_and_the_device_name(world: World) -> N
 async def test_regeneration_after_an_upgrade_gives_the_same_ids(world: World) -> None:
     """An upgraded registry regenerates to the ids a fresh install would, main switch included."""
     entry = world.add_entry()
-    _preregister_as_1_24(world, entry)
+    _preregister_as_1_25(world, entry)
     await world.setup(entry)
     world.place_server(entry)
 
@@ -609,21 +589,14 @@ async def test_new_group_on_a_device_in_an_area_gets_the_area_prefix(world: Worl
 # --------------------------------------------------------------------------------------------------
 
 
-@pytest.mark.parametrize(
-    ("language", "entity_id", "friendly_name"),
-    [
-        ("en", "switch.pi_hole_group_kids_room", "Pi-hole Group Kids Room"),
-        ("fr", "switch.pi_hole_groupe_kids_room", None),
-    ],
-)
-async def test_group_placeholder_is_substituted(
-    world: World, language: str, entity_id: str, friendly_name: str | None
-) -> None:
+@pytest.mark.parametrize(("language", "friendly_name"), [("en", "Pi-hole Group Kids Room"), ("fr", None)])
+async def test_group_placeholder_is_substituted(world: World, language: str, friendly_name: str | None) -> None:
     """The group name fills the placeholder of the name, so ids and names carry it."""
     world.groups = ["Kids Room"]
     world.hass.config.language = language
     entry = await world.load()
 
+    entity_id = _translated_id(language, Platform.SWITCH, "group", group_name="Kids Room")
     assert world.registry_id(entry, Platform.SWITCH, "<entry>/Pi-hole_group_kids room") == entity_id
     state = world.hass.states.get(entity_id)
     assert state is not None
