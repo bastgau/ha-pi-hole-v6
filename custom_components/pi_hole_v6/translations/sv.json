@@ -142,6 +142,18 @@
       "cpu_use": {
         "name": "CPU usage"
       },
+      "privacy_level": {
+        "name": "Integritetsnivå",
+        "state": {
+          "show_everything": "Visa allt",
+          "hide_domains": "Dölj domäner",
+          "hide_domains_and_clients": "Dölj domäner och klienter",
+          "anonymous": "Anonymt läge"
+        }
+      },
+      "cpu_temperature": {
+        "name": "CPU-temperatur"
+      },
       "memory_use": {
         "name": "Memory usage"
       },
@@ -160,6 +172,15 @@
       "auth_sessions": {
         "name": "Aktiva sessioner",
         "unit_of_measurement": "sessioner"
+      },
+      "account_access": {
+        "name": "Kontoåtkomst",
+        "state": {
+          "main_password": "Huvudlösenord",
+          "app_sudo": "Applikationslösenord (sudo)",
+          "app_no_sudo": "Applikationslösenord (utan sudo)",
+          "restricted": "Begränsad"
+        }
       }
     },
     "switch": {
