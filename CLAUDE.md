@@ -34,4 +34,4 @@ The line above imports the context shared by every integration of the `ha-dev-en
 
 ## Review points
 
-<!-- What a reviewer of this repository must check beyond the shared list. -->
+- Entity names in `translations/*.json` shape entity ids, in the languages of Home Assistant's `NATIVE_ENTITY_IDS` and in English for the others. Rewording, adding or removing one changes the ids of entities created afterwards and the result of "Recreate entity IDs", never the existing ids. A change in `en.json` must be carried over to the ids listed in `docs/` and `tests/test_entity_ids.py`.

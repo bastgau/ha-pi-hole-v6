@@ -10,7 +10,6 @@ from homeassistant.components.button import ButtonEntity, ButtonEntityDescriptio
 
 from .entity import PiHoleV6Entity
 from .exceptions import ActionExecutionError, ForbiddenError
-from .helper import create_entity_id_name
 
 if TYPE_CHECKING:
     from homeassistant.core import HomeAssistant
@@ -98,7 +97,6 @@ class PiHoleV6Button(PiHoleV6Entity, ButtonEntity):  # pyright: ignore[reportInc
         _coordinator_stats (Any): TODO
         _attr_unique_id (str): The unique identifier of the entity.
         _is_enabled (Any): TODO
-        entity_id (str): The entity id of the entity.
 
     """
 
@@ -129,9 +127,6 @@ class PiHoleV6Button(PiHoleV6Entity, ButtonEntity):  # pyright: ignore[reportInc
         self.entity_description = description  # pyright: ignore[reportIncompatibleVariableOverride]
         self._attr_unique_id = f"{self._server_unique_id}/{description.key}"
         self._is_enabled = True  # Initial state is enabled
-
-        raw_name: str = f"button.{name}_{description.key}"
-        self.entity_id = create_entity_id_name(raw_name)
 
     async def async_press(self) -> None:
         """Press the button.

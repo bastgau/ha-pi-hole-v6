@@ -142,6 +142,18 @@
       "cpu_use": {
         "name": "CPU usage"
       },
+      "privacy_level": {
+        "name": "Рівень конфіденційності",
+        "state": {
+          "show_everything": "Показувати все",
+          "hide_domains": "Приховувати домени",
+          "hide_domains_and_clients": "Приховувати домени та клієнтів",
+          "anonymous": "Анонімний режим"
+        }
+      },
+      "cpu_temperature": {
+        "name": "Температура процесора"
+      },
       "memory_use": {
         "name": "Memory usage"
       },
@@ -160,6 +172,15 @@
       "auth_sessions": {
         "name": "Активні сесії",
         "unit_of_measurement": "сесії"
+      },
+      "account_access": {
+        "name": "Доступ до облікового запису",
+        "state": {
+          "main_password": "Основний пароль",
+          "app_sudo": "Пароль застосунку (sudo)",
+          "app_no_sudo": "Пароль застосунку (без sudo)",
+          "restricted": "Обмежений"
+        }
       }
     },
     "switch": {
