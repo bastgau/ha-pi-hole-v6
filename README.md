@@ -16,7 +16,7 @@ Original component : [Pi-hole](https://www.home-assistant.io/integrations/pi_hol
 > The Pi-hole integration allows you to retrieve statistics and interact with a Pi-hole system.
 
 > [!IMPORTANT]
-> **Entity ids now follow Home Assistant's naming.**
+> **Entity ids follow Home Assistant's naming since v1.26.0.**
 > The integration no longer forces its own entity ids. As in core integrations, Home Assistant builds them from the area (when "Recreate entity IDs" is used), the device name and the entity's name, translated into your Home Assistant language when Home Assistant supports native entity ids for it.
 >
 > - **Already installed?** Nothing changes: your ids, history and automations are kept.
