@@ -142,6 +142,18 @@
       "cpu_use": {
         "name": "CPU usage"
       },
+      "privacy_level": {
+        "name": "Poziom prywatności",
+        "state": {
+          "show_everything": "Pokaż wszystko",
+          "hide_domains": "Ukryj domeny",
+          "hide_domains_and_clients": "Ukryj domeny i klientów",
+          "anonymous": "Tryb anonimowy"
+        }
+      },
+      "cpu_temperature": {
+        "name": "Temperatura CPU"
+      },
       "memory_use": {
         "name": "Memory usage"
       },
@@ -160,6 +172,15 @@
       "auth_sessions": {
         "name": "Aktywne sesje",
         "unit_of_measurement": "sesje"
+      },
+      "account_access": {
+        "name": "Dostęp do konta",
+        "state": {
+          "main_password": "Hasło główne",
+          "app_sudo": "Hasło aplikacji (sudo)",
+          "app_no_sudo": "Hasło aplikacji (bez sudo)",
+          "restricted": "Ograniczony"
+        }
       }
     },
     "switch": {

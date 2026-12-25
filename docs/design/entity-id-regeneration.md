@@ -30,7 +30,7 @@ In scope:
 
 Out of scope:
 
-- Unique ids, the config entry shape (no `VERSION`/`MINOR_VERSION` change), and the wording of the translations other than the Greek placeholder. Displayed names change in three cases only: the main switch of a renamed device (4.3), the Norwegian names, now loaded (6), and the Greek group names, now complete (11).
+- Unique ids, the config entry shape (no `VERSION`/`MINOR_VERSION` change), and the wording of the existing translations other than the Greek placeholder. Displayed names change in four cases only: the main switch of a renamed device (4.3), the Norwegian names, now loaded (6), the three names added in 12 languages (6), and the Greek group names, now complete (11).
 - Renaming existing entity ids automatically. Only the user's "Recreate entity IDs" renames them.
 - The device-tracker device model (it stays a plain device linked through `via_device`, see 4.4).
 - Restoring today's fresh-install ids. They change for 19 server-device entities and for every tracker (see 5); this is accepted.
@@ -178,7 +178,7 @@ Example, French (`fr.json` translates every key), entry "Pi-hole" **[calc]**:
 | main switch                     | `switch.pi_hole`                                                    |
 | tracker, device A               | `device_tracker.device_a_lan`                                       |
 
-German is partial: `de.json` lacks `cpu_temperature`, `privacy_level` and `account_access` (English fallback), and some values are still English text (`cpu_use` "CPU usage", `dns_queries_frequency`, `action_ftl_purge_diagnosis_messages`, the updates). A German install therefore mixes languages, e.g. `sensor.pi_hole_werbung_heute_blockiert`, `button.pi_hole_gravity_ausfuhren`, `switch.pi_hole_gruppe_kids` next to `sensor.pi_hole_cpu_usage` and `sensor.pi_hole_cpu_temperature` **[calc]**. The same three names are missing from `cs, el, nb, nl, pl, pt-BR, ru, sk, sv, tr, uk`. Completing a translation later changes the ids of entities created **after** that release, and the result of a regeneration; it never renames existing ids.
+Every shipped file now names every entity: `cpu_temperature`, `privacy_level` and `account_access`, missing from 12 of them, are added in this branch. German stays partly English, because some values are still English text (`cpu_use` "CPU usage", `dns_queries_frequency`, `action_ftl_purge_diagnosis_messages`, the updates). A German install therefore mixes languages, e.g. `sensor.pi_hole_werbung_heute_blockiert`, `button.pi_hole_gravity_ausfuhren`, `switch.pi_hole_gruppe_kids` next to `sensor.pi_hole_cpu_usage` **[calc]**. Completing a translation later changes the ids of entities created **after** that release, and the result of a regeneration; it never renames existing ids.
 
 ## 7. Upgrade behaviour
 
