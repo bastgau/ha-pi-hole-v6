@@ -492,6 +492,9 @@ async def test_applying_a_regenerated_id_moves_the_state(world: World) -> None:
 async def test_tracker_regeneration_follows_the_client_device(world: World) -> None:
     """A tracker takes the name and the area of its own client device, never the Pi-hole's."""
     entry = await world.load()
+    # The platforms are set up concurrently: on a first setup, a client device may be created before the Pi-hole
+    # device and miss its link to it. Users only enable the trackers afterwards, from the options.
+    await world.reload(entry)
     world.place_server(entry)
     assert world.regenerated(entry)["device_tracker.device_a_lan"] == "device_tracker.device_a_lan"
 
