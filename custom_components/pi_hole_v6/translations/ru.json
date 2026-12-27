@@ -90,7 +90,7 @@
         "name": "Обновить данные"
       },
       "action_ftl_purge_diagnosis_messages": {
-        "name": "Purge FTL diagnosis messages"
+        "name": "Удалить диагностические сообщения FTL"
       }
     },
     "sensor": {
@@ -114,7 +114,7 @@
         "unit_of_measurement": "доменов"
       },
       "dns_queries_frequency": {
-        "name": "Average number of DNS queries",
+        "name": "Среднее количество DNS запросов",
         "unit_of_measurement": "queries/min"
       },
       "dns_queries_cached": {
@@ -140,7 +140,7 @@
         "name": "Последнее обновление данных"
       },
       "cpu_use": {
-        "name": "CPU usage"
+        "name": "Использование процессора"
       },
       "privacy_level": {
         "name": "Уровень конфиденциальности",
@@ -155,14 +155,14 @@
         "name": "Температура процессора"
       },
       "memory_use": {
-        "name": "Memory usage"
+        "name": "Использование памяти"
       },
       "ftl_info_message_count": {
-        "name": "FTL diagnosis messages count",
+        "name": "Количество диагностических сообщений FTL",
         "unit_of_measurement": "messages"
       },
       "configured_clients": {
-        "name": "Clients configurés",
+        "name": "Настроенные клиенты",
         "unit_of_measurement": "clients"
       },
       "dhcp_leases": {

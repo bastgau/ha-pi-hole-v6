@@ -90,7 +90,7 @@
         "name": "Оновити дані"
       },
       "action_ftl_purge_diagnosis_messages": {
-        "name": "Purge FTL diagnosis messages"
+        "name": "Видалити діагностичні повідомлення FTL"
       }
     },
     "sensor": {
@@ -114,7 +114,7 @@
         "unit_of_measurement": "доменів"
       },
       "dns_queries_frequency": {
-        "name": "Average number of DNS queries",
+        "name": "Середня кількість DNS запитів",
         "unit_of_measurement": "queries/min"
       },
       "dns_queries_cached": {
@@ -140,7 +140,7 @@
         "name": "Останнє оновлення даних"
       },
       "cpu_use": {
-        "name": "CPU usage"
+        "name": "Використання процесора"
       },
       "privacy_level": {
         "name": "Рівень конфіденційності",
@@ -155,14 +155,14 @@
         "name": "Температура процесора"
       },
       "memory_use": {
-        "name": "Memory usage"
+        "name": "Використання пам'яті"
       },
       "ftl_info_message_count": {
-        "name": "FTL diagnosis messages count",
+        "name": "Кількість діагностичних повідомлень FTL",
         "unit_of_measurement": "messages"
       },
       "configured_clients": {
-        "name": "Clients configurés",
+        "name": "Налаштовані клієнти",
         "unit_of_measurement": "clients"
       },
       "dhcp_leases": {
