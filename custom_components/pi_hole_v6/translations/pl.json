@@ -90,7 +90,7 @@
         "name": "Odśwież dane"
       },
       "action_ftl_purge_diagnosis_messages": {
-        "name": "Purge FTL diagnosis messages"
+        "name": "Usuń komunikaty diagnostyczne FTL"
       }
     },
     "sensor": {
@@ -114,7 +114,7 @@
         "unit_of_measurement": "domeny"
       },
       "dns_queries_frequency": {
-        "name": "Average number of DNS queries",
+        "name": "Średnia liczba zapytań DNS",
         "unit_of_measurement": "queries/min"
       },
       "dns_queries_cached": {
@@ -140,7 +140,7 @@
         "name": "Ostatnia aktualizacja danych"
       },
       "cpu_use": {
-        "name": "CPU usage"
+        "name": "Użycie CPU"
       },
       "privacy_level": {
         "name": "Poziom prywatności",
@@ -155,14 +155,14 @@
         "name": "Temperatura CPU"
       },
       "memory_use": {
-        "name": "Memory usage"
+        "name": "Użycie pamięci"
       },
       "ftl_info_message_count": {
-        "name": "FTL diagnosis messages count",
+        "name": "Liczba komunikatów diagnostycznych FTL",
         "unit_of_measurement": "messages"
       },
       "configured_clients": {
-        "name": "Clients configurés",
+        "name": "Skonfigurowani klienci",
         "unit_of_measurement": "clients"
       },
       "dhcp_leases": {
