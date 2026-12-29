@@ -73,6 +73,11 @@ if TYPE_CHECKING:
 
 _LOGGER = logging.getLogger(__name__)
 
+# The password field: hides what is typed.
+_PASSWORD_SELECTOR = selector.TextSelector(  # pyright: ignore[reportUnknownMemberType, reportUnknownVariableType]
+    selector.TextSelectorConfig(type=selector.TextSelectorType.PASSWORD)
+)
+
 CONF_CONFIRM_CERTIFICATE = "confirm_certificate"
 
 
@@ -172,7 +177,7 @@ def _get_data_config_schema(user_input: Any) -> probatio.Schema:
             probatio.Optional(
                 CONF_PASSWORD,
                 default=user_input.get(CONF_PASSWORD, DEFAULT_PASSWORD),
-            ): str,
+            ): _PASSWORD_SELECTOR,
             probatio.Optional(
                 CONF_VERIFY_SSL,
                 default=user_input.get(CONF_VERIFY_SSL, DEFAULT_VERIFY_SSL),
@@ -193,9 +198,7 @@ def _get_reconfigure_schema() -> probatio.Schema:
             probatio.Required(CONF_URL): selector.TextSelector(  # pyright: ignore[reportUnknownMemberType]
                 selector.TextSelectorConfig(type=selector.TextSelectorType.URL)
             ),
-            probatio.Optional(CONF_PASSWORD): selector.TextSelector(  # pyright: ignore[reportUnknownMemberType]
-                selector.TextSelectorConfig(type=selector.TextSelectorType.PASSWORD)
-            ),
+            probatio.Optional(CONF_PASSWORD): _PASSWORD_SELECTOR,
             probatio.Required(CONF_VERIFY_SSL): selector.BooleanSelector(),  # pyright: ignore[reportUnknownMemberType]
         }
     )
@@ -299,7 +302,7 @@ class ConfigFlowHandler(ConfigFlow, domain=DOMAIN):
                     probatio.Optional(
                         CONF_PASSWORD,
                         default=user_input.get(CONF_PASSWORD, DEFAULT_PASSWORD),
-                    ): str,
+                    ): _PASSWORD_SELECTOR,
                 }
             ),
             errors=errors,
