@@ -90,7 +90,7 @@
         "name": "Uppdatera data"
       },
       "action_ftl_purge_diagnosis_messages": {
-        "name": "Purge FTL diagnosis messages"
+        "name": "Rensa FTL-diagnosmeddelanden"
       }
     },
     "sensor": {
@@ -114,7 +114,7 @@
         "unit_of_measurement": "domains"
       },
       "dns_queries_frequency": {
-        "name": "Average number of DNS queries",
+        "name": "Genomsnittligt antal DNS-frågor",
         "unit_of_measurement": "queries/min"
       },
       "dns_queries_cached": {
@@ -140,17 +140,29 @@
         "name": "Senaste datauppdateringen"
       },
       "cpu_use": {
-        "name": "CPU usage"
+        "name": "CPU-användning"
+      },
+      "privacy_level": {
+        "name": "Integritetsnivå",
+        "state": {
+          "show_everything": "Visa allt",
+          "hide_domains": "Dölj domäner",
+          "hide_domains_and_clients": "Dölj domäner och klienter",
+          "anonymous": "Anonymt läge"
+        }
+      },
+      "cpu_temperature": {
+        "name": "CPU-temperatur"
       },
       "memory_use": {
-        "name": "Memory usage"
+        "name": "Minnesanvändning"
       },
       "ftl_info_message_count": {
-        "name": "FTL diagnosis messages count",
+        "name": "Antal FTL-diagnosmeddelanden",
         "unit_of_measurement": "messages"
       },
       "configured_clients": {
-        "name": "Clients configurés",
+        "name": "Konfigurerade klienter",
         "unit_of_measurement": "clients"
       },
       "dhcp_leases": {
@@ -160,6 +172,15 @@
       "auth_sessions": {
         "name": "Aktiva sessioner",
         "unit_of_measurement": "sessioner"
+      },
+      "account_access": {
+        "name": "Kontoåtkomst",
+        "state": {
+          "main_password": "Huvudlösenord",
+          "app_sudo": "Applikationslösenord (sudo)",
+          "app_no_sudo": "Applikationslösenord (utan sudo)",
+          "restricted": "Begränsad"
+        }
       }
     },
     "switch": {

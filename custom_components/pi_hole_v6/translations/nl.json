@@ -90,7 +90,7 @@
         "name": "Gegevens vernieuwen"
       },
       "action_ftl_purge_diagnosis_messages": {
-        "name": "Purge FTL diagnosis messages"
+        "name": "FTL-diagnoseberichten wissen"
       }
     },
     "sensor": {
@@ -114,7 +114,7 @@
         "unit_of_measurement": "domains"
       },
       "dns_queries_frequency": {
-        "name": "Average number of DNS queries",
+        "name": "Gemiddeld aantal DNS-query's",
         "unit_of_measurement": "queries/min"
       },
       "dns_queries_cached": {
@@ -140,17 +140,29 @@
         "name": "Meest recente gegevensvernieuwing"
       },
       "cpu_use": {
-        "name": "CPU usage"
+        "name": "CPU-gebruik"
+      },
+      "privacy_level": {
+        "name": "Privacyniveau",
+        "state": {
+          "show_everything": "Alles tonen",
+          "hide_domains": "Domeinen verbergen",
+          "hide_domains_and_clients": "Domeinen en clients verbergen",
+          "anonymous": "Anonieme modus"
+        }
+      },
+      "cpu_temperature": {
+        "name": "CPU-temperatuur"
       },
       "memory_use": {
-        "name": "Memory usage"
+        "name": "Geheugengebruik"
       },
       "ftl_info_message_count": {
-        "name": "FTL diagnosis messages count",
+        "name": "Aantal FTL-diagnoseberichten",
         "unit_of_measurement": "messages"
       },
       "configured_clients": {
-        "name": "Clients configurés",
+        "name": "Geconfigureerde clients",
         "unit_of_measurement": "clients"
       },
       "dhcp_leases": {
@@ -160,6 +172,15 @@
       "auth_sessions": {
         "name": "Actieve sessies",
         "unit_of_measurement": "sessies"
+      },
+      "account_access": {
+        "name": "Accounttoegang",
+        "state": {
+          "main_password": "Hoofdwachtwoord",
+          "app_sudo": "Applicatiewachtwoord (sudo)",
+          "app_no_sudo": "Applicatiewachtwoord (zonder sudo)",
+          "restricted": "Beperkt"
+        }
       }
     },
     "switch": {

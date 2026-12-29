@@ -28,7 +28,6 @@ from .exceptions import (
     TooManyRequestsError,
     UnauthorizedError,
 )
-from .helper import create_entity_id_name
 
 if TYPE_CHECKING:
     from homeassistant.core import HomeAssistant
@@ -133,12 +132,14 @@ class PiHoleV6Switch(PiHoleV6Entity, SwitchEntity):  # pyright: ignore[reportInc
     Attributes:
         _attr_icon (str): The icon of the entity.
         _attr_has_entity_name (bool): Whether the entity name is relative to its device.
+        _attr_name (str | None): None: the switch is the main feature of its device and takes the device name.
         entity_description (EntityDescription): The description of the entity.
 
     """
 
     _attr_icon = "mdi:pi-hole"
-    _attr_has_entity_name = False
+    _attr_has_entity_name = True
+    _attr_name = None
 
     def __init__(
         self,
@@ -160,16 +161,6 @@ class PiHoleV6Switch(PiHoleV6Entity, SwitchEntity):  # pyright: ignore[reportInc
         name: str = coordinator.name
         super().__init__(api, coordinator, name, server_unique_id)
         self.entity_description = description
-
-    @property
-    def name(self) -> str:  # pyright: ignore[reportIncompatibleVariableOverride]
-        """Return the name of the switch.
-
-        Returns:
-            str: The name of the switch.
-
-        """
-        return self._name
 
     @property
     def unique_id(self) -> str:  # pyright: ignore[reportIncompatibleVariableOverride]
@@ -272,7 +263,7 @@ class PiHoleV6Switch(PiHoleV6Entity, SwitchEntity):  # pyright: ignore[reportInc
 
     async def async_service_enable(self) -> None:
         """Enable the Pi-hole blocking via the service call."""
-        _LOGGER.debug("Enabling Pi-hole '%s'", self.name)
+        _LOGGER.debug("Enabling Pi-hole '%s'", self._name)
         await self.async_turn_switch(action="enable")
 
     async def async_turn_service(self, action: str, duration: Any = None, with_update: bool = True) -> None:
@@ -302,7 +293,6 @@ class PiHoleV6Group(PiHoleV6Entity, SwitchEntity):  # pyright: ignore[reportInco
         _attr_icon (str): The icon of the entity.
         _attr_translation_key (str): The translation key of the entity name.
         _attr_unique_id (str): The unique identifier of the entity.
-        entity_id (str): The entity id of the entity.
 
     """
 
@@ -338,9 +328,6 @@ class PiHoleV6Group(PiHoleV6Entity, SwitchEntity):  # pyright: ignore[reportInco
 
         self._attr_unique_id = f"{self._server_unique_id}/{name}_group_{group_name.lower()}"
         self.group_name = group_name
-
-        raw_name: str = f"switch.{name}_group_{group_name.lower()}"
-        self.entity_id = create_entity_id_name(raw_name)
 
     @property
     def is_on(self) -> bool:  # pyright: ignore[reportIncompatibleVariableOverride]
@@ -410,7 +397,7 @@ class PiHoleV6Group(PiHoleV6Entity, SwitchEntity):  # pyright: ignore[reportInco
 
     async def async_service_enable(self) -> None:
         """Enable the Pi-hole group blocking via the service call."""
-        _LOGGER.debug("Enabling Pi-hole '%s'", self.name)
+        _LOGGER.debug("Enabling Pi-hole group '%s'", self.group_name)
         await self.async_turn_service(action="enable")
 
     async def async_service_disable(self, duration: Any = None) -> None:

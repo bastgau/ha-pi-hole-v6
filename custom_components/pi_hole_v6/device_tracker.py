@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 from datetime import UTC, datetime
+from ipaddress import ip_address
 from typing import TYPE_CHECKING, Any, cast
 
 from homeassistant.components.device_tracker import (
@@ -28,7 +29,7 @@ from .const import (
     DEFAULT_ENABLE_DEVICE_TRACKER,
     DOMAIN,
 )
-from .helper import create_entity_id_name, get_consider_home, parse_mac_list
+from .helper import get_consider_home, parse_mac_list
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -49,7 +50,7 @@ def _build_mac_filter(entry: PiHoleV6ConfigEntry) -> Callable[[str], bool]:
     An empty list disables filtering entirely, regardless of the selected mode. The list
     may contain MAC addresses (including Pi-hole's "ip-x.x.x.x" pseudo-MACs) and/or IP
     addresses, but this predicate only ever matches against the MAC address itself. It is
-    used where only a MAC is known, such as when purging the registries at startup.
+    used where only a MAC is known, such as for a device Pi-hole no longer reports.
 
     Args:
         entry (PiHoleV6ConfigEntry): The config entry providing the filter options.
@@ -98,6 +99,52 @@ def _build_device_filter(entry: PiHoleV6ConfigEntry) -> Callable[[dict[str, Any]
     if is_whitelist:
         return lambda device: bool(_device_addresses(device) & address_list)
     return lambda device: not _device_addresses(device) & address_list
+
+
+def _is_ip_address(address: str) -> bool:
+    """Tell whether an entry of the address list is an IP address.
+
+    Args:
+        address (str): The entry of the address list.
+
+    Returns:
+        bool: True for an IPv4 or IPv6 address, False otherwise, including for a MAC address.
+
+    """
+    try:
+        ip_address(address)
+    except ValueError:
+        return False
+    return True
+
+
+def _build_purge_filter(entry: PiHoleV6ConfigEntry, devices: list[dict[str, Any]]) -> Callable[[str], bool]:
+    """Build the predicate used to purge the registries at startup, where only a stored MAC is known.
+
+    A device that Pi-hole currently reports is matched on its MAC and IP addresses, like at runtime.
+    For the others only the MAC is known: with a whitelist holding IP addresses, nothing tells whether
+    they are allowed, so they are kept.
+
+    Args:
+        entry (PiHoleV6ConfigEntry): The config entry providing the filter options.
+        devices (list[dict[str, Any]]): The network devices currently reported by Pi-hole.
+
+    Returns:
+        Callable[[str], bool]: A predicate returning True if the given (lowercase) MAC address must be kept.
+
+    """
+    current_devices = {device["hwaddr"].lower(): device for device in devices}
+    address_list = parse_mac_list(entry.data.get(CONF_DEVICE_TRACKER_MAC_LIST, DEFAULT_DEVICE_TRACKER_MAC_LIST))
+    is_device_allowed = _build_device_filter(entry)
+    is_mac_allowed = _build_mac_filter(entry)
+    keep_unknown = _is_whitelist_active(entry) and any(_is_ip_address(address) for address in address_list)
+
+    def _is_kept(mac: str) -> bool:
+        if (device := current_devices.get(mac)) is not None:
+            return is_device_allowed(device)
+        return keep_unknown or is_mac_allowed(mac)
+
+    return _is_kept
 
 
 def _last_query(device: dict[str, Any]) -> int | None:
@@ -282,7 +329,7 @@ async def async_setup_entry(
     device_registry = dr.async_get(hass)
     entity_registry = er.async_get(hass)
 
-    _purge_network_devices(hass, entry, _build_mac_filter(entry))
+    _purge_network_devices(hass, entry, _build_purge_filter(entry, hole_data.api.cache_network_devices))
 
     tracked_macs: set[str] = set()
     tracked_entities: dict[str, PiHoleV6DeviceTracker] = {}
@@ -431,7 +478,6 @@ class PiHoleV6DeviceTracker(  # pyright: ignore[reportIncompatibleVariableOverri
         _reported_connected (bool | None): The last connection state written to the state machine, None before the first one.
         _attr_unique_id (str): The unique identifier of the entity.
         _attr_device_info (DeviceInfo): The device information of the entity, holding only the MAC connection of the tracked device.
-        entity_id (str): The entity id of the entity.
 
     """
 
@@ -479,10 +525,6 @@ class PiHoleV6DeviceTracker(  # pyright: ignore[reportIncompatibleVariableOverri
         self._attr_unique_id = f"{server_unique_id}/{self._mac}"
         # Only the MAC connection: it resolves to the device created in `async_setup_entry`.
         self._attr_device_info = DeviceInfo(connections={(dr.CONNECTION_NETWORK_MAC, self._mac)})
-
-        name: str = coordinator.name
-        raw_name: str = f"device_tracker.{name}_{self._mac.replace(':', '_')}"
-        self.entity_id = create_entity_id_name(raw_name)
 
     def _find_device(self) -> dict[str, Any] | None:
         """Find the current network device entry for this MAC address.

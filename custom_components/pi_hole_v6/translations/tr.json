@@ -90,7 +90,7 @@
         "name": "Verileri yenile"
       },
       "action_ftl_purge_diagnosis_messages": {
-        "name": "Purge FTL diagnosis messages"
+        "name": "FTL tanılama iletilerini temizle"
       }
     },
     "sensor": {
@@ -114,7 +114,7 @@
         "unit_of_measurement": "alan adı"
       },
       "dns_queries_frequency": {
-        "name": "Average number of DNS queries",
+        "name": "Ortalama DNS sorgusu sayısı",
         "unit_of_measurement": "queries/min"
       },
       "dns_queries_cached": {
@@ -140,17 +140,29 @@
         "name": "Son veri yenileme"
       },
       "cpu_use": {
-        "name": "CPU usage"
+        "name": "CPU kullanımı"
+      },
+      "privacy_level": {
+        "name": "Gizlilik düzeyi",
+        "state": {
+          "show_everything": "Her şeyi göster",
+          "hide_domains": "Alan adlarını gizle",
+          "hide_domains_and_clients": "Alan adlarını ve istemcileri gizle",
+          "anonymous": "Anonim mod"
+        }
+      },
+      "cpu_temperature": {
+        "name": "CPU sıcaklığı"
       },
       "memory_use": {
-        "name": "Memory usage"
+        "name": "Bellek kullanımı"
       },
       "ftl_info_message_count": {
-        "name": "FTL diagnosis messages count",
+        "name": "FTL tanılama iletisi sayısı",
         "unit_of_measurement": "messages"
       },
       "configured_clients": {
-        "name": "Clients configurés",
+        "name": "Yapılandırılmış istemciler",
         "unit_of_measurement": "clients"
       },
       "dhcp_leases": {
@@ -160,6 +172,15 @@
       "auth_sessions": {
         "name": "Etkin oturumlar",
         "unit_of_measurement": "oturum"
+      },
+      "account_access": {
+        "name": "Hesap erişimi",
+        "state": {
+          "main_password": "Ana şifre",
+          "app_sudo": "Uygulama şifresi (sudo)",
+          "app_no_sudo": "Uygulama şifresi (sudo olmadan)",
+          "restricted": "Kısıtlı"
+        }
       }
     },
     "switch": {

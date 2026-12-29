@@ -26,6 +26,7 @@ from pytest_homeassistant.common import MockConfigEntry
 from homeassistant.config_entries import SOURCE_REAUTH, SOURCE_USER
 from homeassistant.const import CONF_NAME, CONF_PASSWORD, CONF_URL
 from homeassistant.data_entry_flow import FlowResultType
+from homeassistant.helpers.selector import TextSelectorType
 
 if TYPE_CHECKING:
     from collections.abc import Generator
@@ -55,6 +56,21 @@ def _password_default(schema: Any) -> Any:
             default = key.default
             return default() if callable(default) else default
     return None
+
+
+@pytest.mark.parametrize("source", [SOURCE_USER, SOURCE_REAUTH])
+async def test_the_password_is_hidden_while_typing(hass: HomeAssistant, source: str) -> None:
+    """The user and reauthentication forms ask for the password with a password field."""
+    if source == SOURCE_USER:
+        result = await hass.config_entries.flow.async_init(DOMAIN, context={"source": SOURCE_USER})
+    else:
+        entry = MockConfigEntry(domain=DOMAIN, unique_id=URL, data={CONF_NAME: "Pi-hole", CONF_URL: URL})
+        entry.add_to_hass(hass)
+        result = await entry.start_reauth_flow(hass)
+
+    schema = result["data_schema"].schema
+    field = next(value for key, value in schema.items() if str(key) == CONF_PASSWORD)
+    assert field.config["type"] == TextSelectorType.PASSWORD
 
 
 async def test_self_signed_certificate_with_wrong_password_goes_back_to_the_form(

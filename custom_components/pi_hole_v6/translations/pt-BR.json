@@ -90,7 +90,7 @@
         "name": "Atualizar dados"
       },
       "action_ftl_purge_diagnosis_messages": {
-        "name": "Purge FTL diagnosis messages"
+        "name": "Limpar as mensagens de diagnóstico do FTL"
       }
     },
     "sensor": {
@@ -114,7 +114,7 @@
         "unit_of_measurement": "domínios"
       },
       "dns_queries_frequency": {
-        "name": "Average number of DNS queries",
+        "name": "Número médio de consultas DNS",
         "unit_of_measurement": "queries/min"
       },
       "dns_queries_cached": {
@@ -140,17 +140,29 @@
         "name": "Última atualização de dados"
       },
       "cpu_use": {
-        "name": "CPU usage"
+        "name": "Uso da CPU"
+      },
+      "privacy_level": {
+        "name": "Nível de privacidade",
+        "state": {
+          "show_everything": "Mostrar tudo",
+          "hide_domains": "Ocultar domínios",
+          "hide_domains_and_clients": "Ocultar domínios e clientes",
+          "anonymous": "Modo anônimo"
+        }
+      },
+      "cpu_temperature": {
+        "name": "Temperatura da CPU"
       },
       "memory_use": {
-        "name": "Memory usage"
+        "name": "Uso de memória"
       },
       "ftl_info_message_count": {
-        "name": "FTL diagnosis messages count",
+        "name": "Número de mensagens de diagnóstico do FTL",
         "unit_of_measurement": "messages"
       },
       "configured_clients": {
-        "name": "Clients configurés",
+        "name": "Clientes configurados",
         "unit_of_measurement": "clients"
       },
       "dhcp_leases": {
@@ -160,6 +172,15 @@
       "auth_sessions": {
         "name": "Sessões ativas",
         "unit_of_measurement": "sessões"
+      },
+      "account_access": {
+        "name": "Acesso à conta",
+        "state": {
+          "main_password": "Senha principal",
+          "app_sudo": "Senha de aplicativo (sudo)",
+          "app_no_sudo": "Senha de aplicativo (sem sudo)",
+          "restricted": "Restrito"
+        }
       }
     },
     "switch": {

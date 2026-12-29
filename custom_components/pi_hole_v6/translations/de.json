@@ -90,7 +90,7 @@
         "name": "Daten aktualisieren"
       },
       "action_ftl_purge_diagnosis_messages": {
-        "name": "Purge FTL diagnosis messages"
+        "name": "FTL-Diagnosemeldungen löschen"
       }
     },
     "sensor": {
@@ -114,7 +114,7 @@
         "unit_of_measurement": "domains"
       },
       "dns_queries_frequency": {
-        "name": "Average number of DNS queries",
+        "name": "Durchschnittliche Anzahl der DNS-Abfragen",
         "unit_of_measurement": "queries/min"
       },
       "dns_queries_cached": {
@@ -140,17 +140,29 @@
         "name": "Letzte Datenaktualisierung"
       },
       "cpu_use": {
-        "name": "CPU usage"
+        "name": "CPU-Auslastung"
+      },
+      "privacy_level": {
+        "name": "Datenschutzstufe",
+        "state": {
+          "show_everything": "Alles anzeigen",
+          "hide_domains": "Domänen ausblenden",
+          "hide_domains_and_clients": "Domänen und Clients ausblenden",
+          "anonymous": "Anonymer Modus"
+        }
+      },
+      "cpu_temperature": {
+        "name": "CPU-Temperatur"
       },
       "memory_use": {
-        "name": "Memory usage"
+        "name": "Speicherauslastung"
       },
       "ftl_info_message_count": {
-        "name": "FTL diagnosis messages count",
+        "name": "Anzahl der FTL-Diagnosemeldungen",
         "unit_of_measurement": "messages"
       },
       "configured_clients": {
-        "name": "Configured clients",
+        "name": "Konfigurierte Clients",
         "unit_of_measurement": "clients"
       },
       "dhcp_leases": {
@@ -160,6 +172,15 @@
       "auth_sessions": {
         "name": "Aktive Sitzungen",
         "unit_of_measurement": "Sitzungen"
+      },
+      "account_access": {
+        "name": "Kontozugriff",
+        "state": {
+          "main_password": "Hauptpasswort",
+          "app_sudo": "Anwendungspasswort (sudo)",
+          "app_no_sudo": "Anwendungspasswort (ohne sudo)",
+          "restricted": "Eingeschränkt"
+        }
       }
     },
     "switch": {

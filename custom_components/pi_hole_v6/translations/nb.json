@@ -90,7 +90,7 @@
         "name": "Oppdater data"
       },
       "action_ftl_purge_diagnosis_messages": {
-        "name": "Purge FTL diagnosis messages"
+        "name": "Slett FTL-diagnosemeldinger"
       }
     },
     "sensor": {
@@ -114,7 +114,7 @@
         "unit_of_measurement": "domener"
       },
       "dns_queries_frequency": {
-        "name": "Average number of DNS queries",
+        "name": "Gjennomsnittlig antall DNS-forespørsler",
         "unit_of_measurement": "queries/min"
       },
       "dns_queries_cached": {
@@ -140,17 +140,29 @@
         "name": "Siste datarefreshing"
       },
       "cpu_use": {
-        "name": "CPU usage"
+        "name": "CPU-bruk"
+      },
+      "privacy_level": {
+        "name": "Personvernnivå",
+        "state": {
+          "show_everything": "Vis alt",
+          "hide_domains": "Skjul domener",
+          "hide_domains_and_clients": "Skjul domener og klienter",
+          "anonymous": "Anonym modus"
+        }
+      },
+      "cpu_temperature": {
+        "name": "CPU-temperatur"
       },
       "memory_use": {
-        "name": "Memory usage"
+        "name": "Minnebruk"
       },
       "ftl_info_message_count": {
-        "name": "FTL diagnosis messages count",
+        "name": "Antall FTL-diagnosemeldinger",
         "unit_of_measurement": "messages"
       },
       "configured_clients": {
-        "name": "Clients configurés",
+        "name": "Konfigurerte klienter",
         "unit_of_measurement": "clients"
       },
       "dhcp_leases": {
@@ -160,6 +172,15 @@
       "auth_sessions": {
         "name": "Aktive økter",
         "unit_of_measurement": "økter"
+      },
+      "account_access": {
+        "name": "Kontotilgang",
+        "state": {
+          "main_password": "Hovedpassord",
+          "app_sudo": "Applikasjonspassord (sudo)",
+          "app_no_sudo": "Applikasjonspassord (uten sudo)",
+          "restricted": "Begrenset"
+        }
       }
     },
     "switch": {

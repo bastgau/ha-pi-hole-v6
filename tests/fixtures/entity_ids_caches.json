@@ -1,0 +1,41 @@
+{
+  "summary": {
+    "queries": {
+      "total": 1200,
+      "blocked": 300,
+      "percent_blocked": 25.0,
+      "unique_domains": 140,
+      "forwarded": 600,
+      "cached": 300,
+      "frequency": 0.5
+    },
+    "clients": { "active": 6, "total": 9 },
+    "gravity": { "domains_being_blocked": 100000 }
+  },
+  "padd": {
+    "%cpu": 3.2,
+    "%mem": 41.5,
+    "system": {
+      "memory": { "ram": { "%used": 41.5 } },
+      "cpu": { "nprocs": 4, "load": [0.1, 0.2, 0.3] }
+    },
+    "sensors": { "cpu_temp": 48.3, "hot_limit": 60.0, "unit": "C" },
+    "version": {
+      "core": {
+        "local": { "version": "v6.0" },
+        "remote": { "version": "v6.0" }
+      },
+      "web": {
+        "local": { "version": "v6.0" },
+        "remote": { "version": "v6.0" }
+      },
+      "ftl": {
+        "local": { "version": "v6.0" },
+        "remote": { "version": "v6.0" }
+      },
+      "docker": { "local": null, "remote": { "version": null } }
+    }
+  },
+  "ftl_info": { "message_count": 0, "message_list": [], "status": "ok" },
+  "blocking": { "blocking": "enabled", "timer": null }
+}

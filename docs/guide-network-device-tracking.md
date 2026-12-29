@@ -11,6 +11,13 @@ On the Pi-hole V6 Integration page (_/config/integrations/integration/pi_hole_v6
 > [!NOTE]
 > After enabling or disabling this option, it is necessary to reload the service or restart Home Assistant.
 
+### Entity ids
+
+Each tracker belongs to its own network device, and Home Assistant builds its id from the name of that device: `device_tracker.<host_name>` (for example `device_tracker.my_phone`), or `device_tracker.<mac_address>` when Pi-hole knows no host name for it. The id does not contain the name of the Pi-hole service and does not depend on your Home Assistant language.
+
+- The network device does **not** inherit the area of the Pi-hole device. The id only gets an area prefix if you put the network device itself in an area and use **Recreate entity IDs**.
+- Trackers created with an earlier version keep their old id, `device_tracker.<service_name>_<mac_address>`, until you use **Recreate entity IDs**. Then check the automations, scripts and dashboards that use the old ids.
+
 ### Filtering tracked devices
 
 Tracked devices can be restricted with a whitelist or a blacklist:

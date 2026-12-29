@@ -90,7 +90,7 @@
         "name": "Obnovit data"
       },
       "action_ftl_purge_diagnosis_messages": {
-        "name": "Purge FTL diagnosis messages"
+        "name": "Vymazat diagnostické zprávy FTL"
       }
     },
     "sensor": {
@@ -114,7 +114,7 @@
         "unit_of_measurement": "domén"
       },
       "dns_queries_frequency": {
-        "name": "Average number of DNS queries",
+        "name": "Průměrný počet DNS dotazů",
         "unit_of_measurement": "queries/min"
       },
       "dns_queries_cached": {
@@ -140,17 +140,29 @@
         "name": "Poslední aktualizace dat"
       },
       "cpu_use": {
-        "name": "CPU usage"
+        "name": "Využití CPU"
+      },
+      "privacy_level": {
+        "name": "Úroveň soukromí",
+        "state": {
+          "show_everything": "Zobrazit vše",
+          "hide_domains": "Skrýt domény",
+          "hide_domains_and_clients": "Skrýt domény a klienty",
+          "anonymous": "Anonymní režim"
+        }
+      },
+      "cpu_temperature": {
+        "name": "Teplota CPU"
       },
       "memory_use": {
-        "name": "Memory usage"
+        "name": "Využití paměti"
       },
       "ftl_info_message_count": {
-        "name": "FTL diagnosis messages count",
+        "name": "Počet diagnostických zpráv FTL",
         "unit_of_measurement": "messages"
       },
       "configured_clients": {
-        "name": "Configured clients",
+        "name": "Nakonfigurovaní klienti",
         "unit_of_measurement": "clients"
       },
       "dhcp_leases": {
@@ -160,6 +172,15 @@
       "auth_sessions": {
         "name": "Aktivní relace",
         "unit_of_measurement": "relace"
+      },
+      "account_access": {
+        "name": "Přístup k účtu",
+        "state": {
+          "main_password": "Hlavní heslo",
+          "app_sudo": "Heslo aplikace (sudo)",
+          "app_no_sudo": "Heslo aplikace (bez sudo)",
+          "restricted": "Omezený"
+        }
       }
     },
     "switch": {

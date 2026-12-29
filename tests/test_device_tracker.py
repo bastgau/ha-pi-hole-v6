@@ -681,6 +681,68 @@ async def test_tracking_disabled_removes_the_registries_as_before(harness: Harne
     assert not harness.has_device("A")
 
 
+def _ip(label: str) -> str:
+    """Return the first IP address of a fixture device."""
+    return _template(label)["ips"][0]["ip"]
+
+
+async def test_restart_with_an_ip_whitelist_removes_no_allowed_or_unknown_tracker(harness: Harness) -> None:
+    """With only IP addresses, a listed device and a device Pi-hole no longer reports keep their registries."""
+    harness.make_entry(**{CONF_DEVICE_TRACKER_WHITELIST: True, CONF_DEVICE_TRACKER_MAC_LIST: _ip("A")})
+    harness.prefill("A")
+    harness.prefill("B")
+    harness.devices = [_device("A", FRESH)]
+
+    with (
+        patch.object(er.EntityRegistry, "async_remove") as remove_entity,
+        patch.object(dr.DeviceRegistry, "async_remove_device") as remove_device,
+    ):
+        await harness.setup()
+
+    remove_entity.assert_not_called()
+    remove_device.assert_not_called()
+
+
+async def test_restart_with_an_ip_whitelist_removes_a_reported_device_outside_it(harness: Harness) -> None:
+    """A device Pi-hole reports with none of the listed addresses is still cleaned up."""
+    harness.make_entry(**{CONF_DEVICE_TRACKER_WHITELIST: True, CONF_DEVICE_TRACKER_MAC_LIST: _ip("A")})
+    harness.prefill("B")
+    harness.devices = [_device("A", FRESH), _device("B", FRESH)]
+
+    await harness.setup()
+
+    assert harness.entity_id("B") is None
+    assert not harness.has_device("B")
+
+
+async def test_restart_removes_a_device_blacklisted_by_ip(harness: Harness) -> None:
+    """The cleanup at startup also applies a blacklisted IP address to the devices Pi-hole reports."""
+    harness.make_entry(**{CONF_DEVICE_TRACKER_WHITELIST: False, CONF_DEVICE_TRACKER_MAC_LIST: _ip("B")})
+    harness.prefill("B")
+    harness.devices = [_device("B", FRESH)]
+
+    await harness.setup()
+
+    assert harness.entity_id("B") is None
+    assert not harness.has_device("B")
+
+
+async def test_removing_a_tracker_device_keeps_the_device_of_another_integration(harness: Harness) -> None:
+    """A device belongs to one config entry: the same MAC registered by another integration is a separate device."""
+    harness.make_entry(**{CONF_ENABLE_DEVICE_TRACKER: False})
+    router = MockConfigEntry(domain="router", data={})
+    router.add_to_hass(harness.hass)
+    registry = dr.async_get(harness.hass)
+    connections = {(dr.CONNECTION_NETWORK_MAC, _mac("A"))}
+    router_device = registry.async_get_or_create(config_entry_id=router.entry_id, connections=connections)
+    harness.prefill("A")
+
+    await harness.setup()
+
+    assert not harness.has_device("A")
+    assert registry.async_get(router_device.id) is not None
+
+
 # --------------------------------------------------------------------------------------------------
 # Registry lookup
 # --------------------------------------------------------------------------------------------------
